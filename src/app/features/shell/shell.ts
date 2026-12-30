@@ -1,13 +1,20 @@
 import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
-import { lucideLayoutDashboard, lucideLogOut, lucideMoon, lucideUsers } from '@ng-icons/lucide';
+import {
+  lucideLayoutDashboard,
+  lucideListTodo,
+  lucideLogOut,
+  lucideMoon,
+  lucideUsers,
+} from '@ng-icons/lucide';
 import { HlmSidebarImports, provideHlmSidebarConfig } from '@spartan-ng/helm/sidebar';
 import { HlmToaster } from '@spartan-ng/helm/sonner';
 import { HlmSwitch } from '@spartan-ng/helm/switch';
 import { Auth } from '../../core/auth';
 import { Theme } from '../../core/theme';
 import { Emblem } from '../../shared/emblem';
+import { TaskStore } from '../tasks/task-store';
 import { UserMenu } from './user-menu';
 
 /** The frame around every signed-in page: sidebar, top bar and theme switch. */
@@ -25,7 +32,7 @@ import { UserMenu } from './user-menu';
     UserMenu,
   ],
   providers: [
-    provideIcons({ lucideLayoutDashboard, lucideLogOut, lucideMoon, lucideUsers }),
+    provideIcons({ lucideLayoutDashboard, lucideListTodo, lucideLogOut, lucideMoon, lucideUsers }),
     provideHlmSidebarConfig({ closeMobileSidebarOnMenuButtonClick: true }),
   ],
   templateUrl: './shell.html',
@@ -35,9 +42,11 @@ export class Shell {
   private readonly router = inject(Router);
 
   protected readonly theme = inject(Theme);
+  private readonly dueTasks = inject(TaskStore).dueCount;
   protected readonly pages = [
     { path: '/dashboard', label: 'Overview', icon: 'lucideLayoutDashboard' },
     { path: '/customers', label: 'Customers', icon: 'lucideUsers' },
+    { path: '/tasks', label: 'Tasks', icon: 'lucideListTodo', due: this.dueTasks },
   ];
 
   protected logOut(): void {

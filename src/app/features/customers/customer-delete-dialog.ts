@@ -13,7 +13,7 @@ import { HlmAlertDialog, HlmAlertDialogImports } from '@spartan-ng/helm/alert-di
         <hlm-alert-dialog-header>
           <h2 hlmAlertDialogTitle>Delete {{ name() }}?</h2>
           <p hlmAlertDialogDescription>
-            Their notes and activity are deleted too. This can’t be undone.
+            Their notes, tasks and activity are deleted too. This can’t be undone.
           </p>
         </hlm-alert-dialog-header>
         <hlm-alert-dialog-footer>

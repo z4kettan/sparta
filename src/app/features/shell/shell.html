@@ -23,7 +23,13 @@
               >
                 <ng-icon [name]="page.icon" />
                 <span>{{ page.label }}</span>
+                @if (page.due?.()) {
+                  <span class="sr-only">, {{ page.due?.() }} due</span>
+                }
               </a>
+              @if (page.due?.(); as due) {
+                <span hlmSidebarMenuBadge aria-hidden="true">{{ due }}</span>
+              }
             </li>
           }
         </ul>

@@ -1,0 +1,73 @@
+<div class="flex flex-wrap items-center justify-between gap-4">
+  <hlm-toggle-group
+    type="single"
+    variant="outline"
+    aria-label="Show tasks"
+    [nullable]="false"
+    [value]="view()"
+    (valueChange)="setView($event)"
+  >
+    @for (option of views; track option) {
+      <button hlmToggleGroupItem [value]="option">{{ option }}</button>
+    }
+  </hlm-toggle-group>
+  <button hlmBtn type="button" (click)="add()">
+    <ng-icon name="lucidePlus" />
+    Add task
+  </button>
+</div>
+
+<div class="flex flex-col">
+  @for (group of groups(); track group.label) {
+    <section
+      class="grid"
+      [attr.aria-label]="group.label"
+      [animate.enter]="animated() ? 'motion-unfold' : ''"
+      [animate.leave]="animated() ? 'motion-fold' : ''"
+    >
+      <div class="min-h-0 overflow-hidden pb-6">
+        <h2 class="text-sm font-medium">
+          {{ group.label }}
+          <span class="text-muted-foreground tabular-nums">{{ group.tasks.length }}</span>
+        </h2>
+        <ul class="flex flex-col">
+          @for (task of group.tasks; track task.id) {
+            <li
+              class="grid"
+              [attr.data-task]="task.id"
+              [animate.enter]="animated() ? 'motion-unfold' : ''"
+              [animate.leave]="animated() ? 'motion-fold' : ''"
+            >
+              <div class="min-h-0 overflow-hidden">
+                <app-task-row
+                  class="pt-2"
+                  [task]="task"
+                  [customer]="customerOf(task)"
+                  (doneChange)="setDone(task, $event)"
+                  (edit)="edit(task, $event)"
+                  (remove)="remove(task)"
+                />
+              </div>
+            </li>
+          }
+        </ul>
+      </div>
+    </section>
+  } @empty {
+    <div hlmEmpty class="motion-rise">
+      <div hlmEmptyHeader>
+        @if (view() === 'Done') {
+          <h2 hlmEmptyTitle>Nothing done yet</h2>
+          <p hlmEmptyDescription>Tasks you check off show up here.</p>
+        } @else if (hasTasks()) {
+          <div hlmEmptyMedia variant="icon"><ng-icon name="lucideCheck" class="motion-pop" /></div>
+          <h2 hlmEmptyTitle>All done</h2>
+          <p hlmEmptyDescription>There are no open tasks left.</p>
+        } @else {
+          <h2 hlmEmptyTitle>No tasks yet</h2>
+          <p hlmEmptyDescription>Use “Add task” to create the first one.</p>
+        }
+      </div>
+    </div>
+  }
+</div>

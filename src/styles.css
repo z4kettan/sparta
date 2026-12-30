@@ -198,6 +198,15 @@
   .motion-pop {
     animation: motion-pop 250ms var(--ease-spring) both;
   }
+  /* The check mark in a checkbox, when it is checked. */
+  .motion-check ng-icon {
+    animation: motion-pop 250ms var(--ease-spring) both;
+  }
+  .motion-strike {
+    transition:
+      background-size 350ms var(--ease-spring),
+      color 350ms;
+  }
   /* A new table row. */
   .motion-highlight {
     animation: motion-highlight 1400ms ease-out;
@@ -209,6 +218,13 @@
   .motion-fold {
     animation: motion-fold 220ms ease-in-out both;
   }
+}
+/* A line drawn through finished text. */
+.motion-strike {
+  background: linear-gradient(currentColor, currentColor) no-repeat 0 55% / 0 1px;
+}
+.motion-strike[data-struck='true'] {
+  background-size: 100% 1px;
 }
 @keyframes motion-rise {
   from {

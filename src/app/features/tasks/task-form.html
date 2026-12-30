@@ -1,0 +1,85 @@
+<form class="flex flex-col gap-4" [formRoot]="taskForm">
+  <hlm-dialog-header>
+    <h2 hlmDialogTitle>{{ task ? 'Edit task' : 'Add task' }}</h2>
+  </hlm-dialog-header>
+
+  <div hlmFieldGroup>
+    <div hlmField>
+      <label hlmFieldLabel for="task-title">Task</label>
+      <input
+        hlmInput
+        id="task-title"
+        autocomplete="off"
+        aria-required="true"
+        [formField]="taskForm.title"
+      />
+      @for (error of taskForm.title().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+      }
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="task-due">Due date (optional)</label>
+      <hlm-date-picker
+        #picker
+        align="start"
+        autoCloseOnSelect
+        [formField]="taskForm.due"
+        [formatDate]="formatDate"
+      >
+        <hlm-date-picker-trigger buttonId="task-due" class="w-full"
+          >No date</hlm-date-picker-trigger
+        >
+        <div hlmDatePickerHeader class="flex flex-wrap gap-1 border-b p-2">
+          @for (shortcut of shortcuts; track shortcut.label) {
+            <button
+              hlmBtn
+              type="button"
+              size="xs"
+              variant="secondary"
+              (click)="taskForm.due().value.set(shortcut.date); picker.close()"
+            >
+              {{ shortcut.label }}
+            </button>
+          }
+          <button
+            hlmBtn
+            type="button"
+            size="xs"
+            variant="ghost"
+            (click)="taskForm.due().value.set(null); picker.close()"
+          >
+            Clear
+          </button>
+        </div>
+      </hlm-date-picker>
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="task-customer">Customer (optional)</label>
+      <hlm-combobox [formField]="taskForm.customerId" [itemToString]="customerName">
+        <hlm-combobox-input
+          inputId="task-customer"
+          class="w-full"
+          placeholder="Search customers"
+          triggerAriaLabel="Show customers"
+          clearAriaLabel="Remove customer"
+          showClear
+        />
+        <hlm-combobox-content *hlmComboboxPortal>
+          <hlm-combobox-empty>No customers match.</hlm-combobox-empty>
+          <div hlmComboboxList>
+            @for (customer of customers(); track customer.id) {
+              <hlm-combobox-item [value]="customer.id">{{ customer.name }}</hlm-combobox-item>
+            }
+          </div>
+        </hlm-combobox-content>
+      </hlm-combobox>
+    </div>
+  </div>
+
+  <hlm-dialog-footer>
+    <button hlmBtn type="button" variant="outline" hlmDialogClose>Cancel</button>
+    <button hlmBtn type="submit">{{ task ? 'Save changes' : 'Add task' }}</button>
+  </hlm-dialog-footer>
+</form>

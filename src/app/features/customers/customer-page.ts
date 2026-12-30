@@ -12,6 +12,8 @@ import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { HlmTabsImports } from '@spartan-ng/helm/tabs';
 import { PageHeading } from '../../shared/page-heading';
+import { TaskList } from '../tasks/task-list';
+import { TaskStore } from '../tasks/task-store';
 import { CustomerActivity } from './customer-activity';
 import { CustomerContact } from './customer-contact';
 import { CustomerDeleteDialog } from './customer-delete-dialog';
@@ -40,6 +42,7 @@ import { type Customer, initials } from './customers.data';
     NgIcon,
     PageHeading,
     RouterLink,
+    TaskList,
   ],
   providers: [provideIcons({ lucidePencil, lucideTrash2 })],
   host: { class: 'contents' },
@@ -49,12 +52,16 @@ export class CustomerPage {
   private readonly editor = inject(CustomerEditor);
   private readonly router = inject(Router);
   private readonly store = inject(CustomerStore);
+  private readonly tasks = inject(TaskStore).tasks;
 
   /** From the address: /customers/:id. */
   readonly id = input.required({ transform: numberAttribute });
 
   protected readonly customer = computed(() =>
     this.store.customers().find((customer) => customer.id === this.id()),
+  );
+  protected readonly openTasks = computed(
+    () => this.tasks().filter((task) => task.customerId === this.id() && !task.completedAt).length,
   );
   protected readonly initials = initials;
 

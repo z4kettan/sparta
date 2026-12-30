@@ -53,10 +53,14 @@ export const HLM_DATE_PICKER_VALUE_ACCESSOR = {
     >
       <ng-content />
 
-      <hlm-popover-content class="w-fit p-0" *hlmPopoverPortal="let ctx">
+      <hlm-popover-content
+        class="w-fit p-0"
+        [aria-label]="popoverLabel()"
+        *hlmPopoverPortal="let ctx"
+      >
         <ng-content select="[hlmDatePickerHeader]" />
         <hlm-calendar
-          class="rounded-none border-0"
+          class="mx-auto rounded-none border-0"
           [captionLayout]="captionLayout()"
           [date]="_mutableDate()"
           [defaultFocusedDate]="_mutableDate() ?? defaultFocusedDate()"
@@ -78,6 +82,9 @@ export class HlmDatePicker<T> implements BrnDatePickerBase<T>, ControlValueAcces
   private readonly _trigger = contentChild(BrnDatePickerTriggerToken);
 
   public readonly align = input<BrnPopoverAlign>('center');
+
+  /** Names the calendar popover for screen readers. */
+  public readonly popoverLabel = input('Choose a date');
 
   /** Show dropdowns to navigate between months or years. */
   public readonly captionLayout = input<

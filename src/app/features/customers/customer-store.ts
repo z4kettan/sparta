@@ -1,4 +1,6 @@
 import { DOCUMENT, inject, Service, signal } from '@angular/core';
+import { newId } from '../../shared/new-id';
+import { TaskStore } from '../tasks/task-store';
 import {
   type Activity,
   type Customer,
@@ -13,6 +15,7 @@ const STORAGE_KEY = 'sparta.customers';
 @Service()
 export class CustomerStore {
   private readonly storage = inject(DOCUMENT).defaultView?.localStorage;
+  private readonly tasks = inject(TaskStore);
   private readonly _customers = signal(this.load());
 
   readonly customers = this._customers.asReadonly();
@@ -33,7 +36,9 @@ export class CustomerStore {
     }));
   }
 
+  /** Deletes the customer and their tasks. */
   remove(id: number): void {
+    this.tasks.removeForCustomer(id);
     this.save(this._customers().filter((customer) => customer.id !== id));
   }
 
@@ -96,10 +101,6 @@ export class CustomerStore {
       return SAMPLE_CUSTOMERS;
     }
   }
-}
-
-function newId(): string {
-  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 }
 
 function newActivity(kind: Activity['kind'], text: string): Activity {

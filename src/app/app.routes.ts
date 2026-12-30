@@ -26,6 +26,11 @@ export const routes: Routes = [
         loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
       },
       {
+        path: 'tasks',
+        title: 'Tasks · Sparta',
+        loadComponent: () => import('./features/tasks/tasks').then((m) => m.Tasks),
+      },
+      {
         path: 'customers',
         title: 'Customers · Sparta',
         loadComponent: () => import('./features/customers/customers').then((m) => m.Customers),
