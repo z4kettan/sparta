@@ -1,0 +1,98 @@
+<nav hlmBreadcrumb aria-label="Breadcrumb">
+  <ol hlmBreadcrumbList>
+    <li hlmBreadcrumbItem>
+      <a hlmBreadcrumbLink link="/customers">Customers</a>
+    </li>
+    <li hlmBreadcrumbSeparator></li>
+    <li hlmBreadcrumbItem>
+      <span hlmBreadcrumbPage>{{ customer()?.name ?? 'Not found' }}</span>
+    </li>
+  </ol>
+</nav>
+
+@if (customer(); as customer) {
+  <div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="flex min-w-0 items-center gap-4">
+      <hlm-avatar size="lg" aria-hidden="true" class="vt-customer-avatar">
+        <span hlmAvatarFallback>{{ initials(customer.name) }}</span>
+      </hlm-avatar>
+      <div class="flex min-w-0 flex-col gap-1">
+        <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+          <h1 appPageHeading class="vt-customer-name wrap-anywhere">{{ customer.name }}</h1>
+          <app-customer-status-badge [status]="customer.status" />
+        </div>
+        @if (customer.company) {
+          <p class="text-muted-foreground text-sm">{{ customer.company }}</p>
+        }
+      </div>
+    </div>
+
+    <div class="flex gap-2">
+      <button
+        #editButton
+        hlmBtn
+        type="button"
+        variant="outline"
+        (click)="edit(customer, editButton)"
+      >
+        <ng-icon name="lucidePencil" />
+        Edit
+      </button>
+      <button #deleteButton hlmBtn type="button" variant="destructive" (click)="confirm.open()">
+        <ng-icon name="lucideTrash2" />
+        Delete
+      </button>
+      <app-customer-delete-dialog
+        #confirm
+        [name]="customer.name"
+        [trigger]="deleteButton"
+        (confirmed)="remove(customer)"
+      />
+    </div>
+  </div>
+
+  <hlm-tabs tab="overview" class="gap-6">
+    <div class="border-b">
+      <hlm-tabs-list variant="line" class="tabs-slide" aria-label="Customer details">
+        <button hlmTabsTrigger="overview">Overview</button>
+        <button hlmTabsTrigger="notes">
+          Notes
+          <span class="text-muted-foreground tabular-nums">{{ customer.notes.length }}</span>
+        </button>
+        <button hlmTabsTrigger="activity">Activity</button>
+      </hlm-tabs-list>
+    </div>
+
+    <div hlmTabsContent="overview" class="motion-rise">
+      <div class="grid items-start gap-6 lg:grid-cols-3">
+        <app-customer-contact class="lg:col-span-2" [customer]="customer" />
+        <section hlmCard>
+          <div hlmCardHeader>
+            <h2 hlmCardTitle>Total spent</h2>
+          </div>
+          <div hlmCardContent>
+            <p class="text-2xl font-semibold tracking-tight">{{ customer.spent | currency }}</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <div hlmTabsContent="notes" class="motion-rise">
+      <app-customer-notes [customer]="customer" />
+    </div>
+
+    <div hlmTabsContent="activity">
+      <app-customer-activity [activity]="customer.activity" />
+    </div>
+  </hlm-tabs>
+} @else {
+  <div hlmEmpty>
+    <div hlmEmptyHeader>
+      <h1 appPageHeading>Customer not found</h1>
+      <p hlmEmptyDescription>They may have been deleted, or the link is wrong.</p>
+    </div>
+    <div hlmEmptyContent>
+      <a hlmBtn variant="outline" routerLink="/customers">Back to customers</a>
+    </div>
+  </div>
+}

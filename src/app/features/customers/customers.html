@@ -58,12 +58,29 @@
           </thead>
           <tbody hlmTBody>
             @for (customer of customers(); track customer.id) {
-              <tr hlmTr>
-                <td hlmTd class="font-medium">{{ customer.name }}</td>
+              <tr hlmTr [animate.enter]="customer.id === addedId() ? 'motion-highlight' : ''">
+                <td hlmTd class="font-medium">
+                  <div class="flex items-center gap-3">
+                    <hlm-avatar
+                      size="sm"
+                      aria-hidden="true"
+                      [class.vt-customer-avatar]="customer.id === opened()"
+                    >
+                      <span hlmAvatarFallback>{{ initials(customer.name) }}</span>
+                    </hlm-avatar>
+                    <a
+                      class="focus-visible:ring-ring/50 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3"
+                      [class.vt-customer-name]="customer.id === opened()"
+                      [routerLink]="['/customers', customer.id]"
+                      (click)="opened.set(customer.id)"
+                      >{{ customer.name }}</a
+                    >
+                  </div>
+                </td>
                 <td hlmTd>{{ customer.company }}</td>
                 <td hlmTd class="text-muted-foreground">{{ customer.email }}</td>
                 <td hlmTd>
-                  <span hlmBadge [variant]="badges[customer.status]">{{ customer.status }}</span>
+                  <app-customer-status-badge [status]="customer.status" />
                 </td>
                 <td hlmTd class="text-end tabular-nums">{{ customer.spent | currency }}</td>
                 <td hlmTd class="text-end">

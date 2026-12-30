@@ -39,7 +39,7 @@
   --secondary: oklch(0.97 0.001 106.424);
   --secondary-foreground: oklch(0.216 0.006 56.043);
   --muted: oklch(0.97 0.001 106.424);
-  --muted-foreground: oklch(0.553 0.013 58.071);
+  --muted-foreground: oklch(0.535 0.013 58.071);
   --accent: oklch(0.97 0.001 106.424);
   --accent-foreground: oklch(0.216 0.006 56.043);
   --destructive: oklch(0.52 0.22 27.325);
@@ -112,8 +112,8 @@
   view-transition-name: emblem;
 }
 
-::view-transition-group(panel),
-::view-transition-group(emblem) {
+:root:active-view-transition-type(intro)::view-transition-group(panel),
+:root:active-view-transition-type(intro)::view-transition-group(emblem) {
   animation-duration: 800ms;
   animation-timing-function: cubic-bezier(0.76, 0, 0.24, 1);
 }
@@ -148,10 +148,126 @@
   }
 }
 
+/* A customer's avatar and name move between the list and their own page. */
+@utility vt-customer-avatar {
+  view-transition-name: customer-avatar;
+}
+@utility vt-customer-name {
+  view-transition-name: customer-name;
+}
+::view-transition-group(customer-avatar),
+::view-transition-group(customer-name) {
+  animation-duration: 400ms;
+  animation-timing-function: var(--ease-spring);
+}
+::view-transition-old(customer-avatar),
+::view-transition-new(customer-avatar) {
+  width: 100%;
+  height: 100%;
+}
+::view-transition-old(customer-name),
+::view-transition-new(customer-name) {
+  width: auto;
+  height: 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;
+  }
+}
+
+/*
+ * Small movements inside a page. Each one answers something the person just did.
+ * Use them with animate.enter and animate.leave, or as a normal class.
+ */
+:root {
+  /* Quick start, soft landing. */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Content that appears. Set --motion-order to let items follow each other. */
+  .motion-rise {
+    animation: motion-rise 350ms var(--ease-spring) both;
+    animation-delay: calc(min(var(--motion-order, 0), 8) * 40ms);
+  }
+  /* An icon that confirms a click. */
+  .motion-pop {
+    animation: motion-pop 250ms var(--ease-spring) both;
+  }
+  /* A new table row. */
+  .motion-highlight {
+    animation: motion-highlight 1400ms ease-out;
+  }
+  /* List items that make room for themselves. Needs a grid with one overflow-hidden child. */
+  .motion-unfold {
+    animation: motion-fold 350ms var(--ease-spring) reverse both;
+  }
+  .motion-fold {
+    animation: motion-fold 220ms ease-in-out both;
+  }
+}
+@keyframes motion-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+}
+@keyframes motion-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+}
+@keyframes motion-highlight {
+  from {
+    background-color: color-mix(in oklab, var(--chart-1) 18%, transparent);
+  }
+}
+@keyframes motion-fold {
+  from {
+    grid-template-rows: 1fr;
+  }
+  to {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}
+
+/*
+ * One underline that slides between the tabs of a "line" list, in place of one per tab.
+ * Browsers without anchor positioning keep Spartan's own underline.
+ */
+@supports (anchor-scope: all) {
+  .tabs-slide {
+    position: relative;
+    anchor-scope: --active-tab;
+  }
+  .tabs-slide > [role='tab']::after {
+    content: none;
+  }
+  .tabs-slide > [aria-selected='true'] {
+    anchor-name: --active-tab;
+  }
+  .tabs-slide::after {
+    content: '';
+    position: absolute;
+    position-anchor: --active-tab;
+    left: anchor(left);
+    right: anchor(right);
+    bottom: -2px;
+    height: 2px;
+    background: var(--foreground);
+    transition:
+      left 300ms var(--ease-spring),
+      right 300ms var(--ease-spring);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tabs-slide::after {
+      transition: none;
+    }
   }
 }

@@ -1,10 +1,12 @@
 import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import { Customers } from './customers';
 
 describe('Customers', () => {
   beforeEach(() => localStorage.clear());
 
   async function setup() {
+    TestBed.configureTestingModule({ providers: [provideRouter([])] });
     const fixture = TestBed.createComponent(Customers);
     await fixture.whenStable();
     const page: HTMLElement = fixture.nativeElement;

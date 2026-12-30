@@ -1,5 +1,11 @@
 import { DOCUMENT, inject, Service, signal } from '@angular/core';
-import { Customer, CustomerDetails, SAMPLE_CUSTOMERS } from './customers.data';
+import {
+  type Activity,
+  type Customer,
+  type CustomerDetails,
+  type Note,
+  SAMPLE_CUSTOMERS,
+} from './customers.data';
 
 const STORAGE_KEY = 'sparta.customers';
 
@@ -11,21 +17,64 @@ export class CustomerStore {
 
   readonly customers = this._customers.asReadonly();
 
-  add(details: CustomerDetails): void {
+  /** Returns the new customer's id. */
+  add(details: CustomerDetails): number {
     const id = Math.max(0, ...this._customers().map((customer) => customer.id)) + 1;
-    this.save([{ ...details, id, spent: 0 }, ...this._customers()]);
+    const activity = [newActivity('added', 'Customer added')];
+    this.save([{ ...details, id, spent: 0, notes: [], activity }, ...this._customers()]);
+    return id;
   }
 
   update(id: number, details: CustomerDetails): void {
-    this.save(
-      this._customers().map((customer) =>
-        customer.id === id ? { ...customer, ...details } : customer,
-      ),
-    );
+    this.change(id, (customer) => ({
+      ...customer,
+      ...details,
+      activity: [...describeChanges(customer, details), ...customer.activity],
+    }));
   }
 
   remove(id: number): void {
     this.save(this._customers().filter((customer) => customer.id !== id));
+  }
+
+  addNote(id: number, text: string): void {
+    const note = { id: newId(), text, createdAt: Date.now() };
+    this.changeNotes(id, 'Note added', (notes) => [note, ...notes]);
+  }
+
+  updateNote(id: number, noteId: string, text: string): void {
+    this.changeNotes(id, 'Note edited', (notes) =>
+      notes.map((note) => (note.id === noteId ? { ...note, text } : note)),
+    );
+  }
+
+  removeNote(id: number, noteId: string): void {
+    this.changeNotes(id, 'Note deleted', (notes) => notes.filter((note) => note.id !== noteId));
+  }
+
+  /** Puts a deleted note back where it was. */
+  restoreNote(id: number, note: Note): void {
+    this.changeNotes(id, 'Note restored', (notes) =>
+      [...notes, note].sort((a, b) => b.createdAt - a.createdAt),
+    );
+  }
+
+  private changeNotes(
+    id: number,
+    text: string,
+    change: (notes: readonly Note[]) => readonly Note[],
+  ): void {
+    this.change(id, (customer) => ({
+      ...customer,
+      notes: change(customer.notes),
+      activity: [newActivity('note', text), ...customer.activity],
+    }));
+  }
+
+  private change(id: number, change: (customer: Customer) => Customer): void {
+    this.save(
+      this._customers().map((customer) => (customer.id === id ? change(customer) : customer)),
+    );
   }
 
   private save(customers: readonly Customer[]): void {
@@ -36,9 +85,41 @@ export class CustomerStore {
   private load(): readonly Customer[] {
     try {
       const saved: unknown = JSON.parse(this.storage?.getItem(STORAGE_KEY) ?? 'null');
-      return Array.isArray(saved) ? saved : SAMPLE_CUSTOMERS;
+      if (!Array.isArray(saved)) return SAMPLE_CUSTOMERS;
+      // Customers saved before notes and activity existed have neither.
+      return saved.map((customer: Customer) => ({
+        ...customer,
+        notes: customer.notes ?? [],
+        activity: customer.activity ?? [],
+      }));
     } catch {
       return SAMPLE_CUSTOMERS;
     }
   }
+}
+
+function newId(): string {
+  return `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+}
+
+function newActivity(kind: Activity['kind'], text: string): Activity {
+  return { id: newId(), kind, text, at: Date.now() };
+}
+
+function describeChanges(before: Customer, after: CustomerDetails): Activity[] {
+  const changes: Activity[] = [];
+  if (before.status !== after.status) {
+    changes.push(newActivity('status', `Status changed from ${before.status} to ${after.status}`));
+  }
+  if (before.name !== after.name) {
+    changes.push(newActivity('edited', `Name changed to ${after.name}`));
+  }
+  if (before.email !== after.email) {
+    changes.push(newActivity('edited', `Email changed to ${after.email}`));
+  }
+  if (before.company !== after.company) {
+    const text = after.company ? `Company changed to ${after.company}` : 'Company removed';
+    changes.push(newActivity('edited', text));
+  }
+  return changes;
 }

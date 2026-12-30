@@ -30,6 +30,12 @@ export const routes: Routes = [
         title: 'Customers · Sparta',
         loadComponent: () => import('./features/customers/customers').then((m) => m.Customers),
       },
+      {
+        path: 'customers/:id',
+        title: 'Customer · Sparta',
+        loadComponent: () =>
+          import('./features/customers/customer-page').then((m) => m.CustomerPage),
+      },
     ],
   },
   { path: '**', redirectTo: 'login' },

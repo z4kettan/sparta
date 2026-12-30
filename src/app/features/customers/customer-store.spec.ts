@@ -20,9 +20,36 @@ describe('CustomerStore', () => {
 
     const customers = reload().customers();
     expect(customers).toHaveLength(8);
-    expect(customers[0]).toEqual({ ...details, id: 9, spent: 0 });
+    expect(customers[0]).toMatchObject({ ...details, id: 9, spent: 0 });
     expect(customers.find(({ id }) => id === 1)).toMatchObject({ name: 'Renamed', spent: 4210 });
     expect(customers.some(({ id }) => id === 2)).toBe(false);
+  });
+
+  it('writes changes and notes to the activity, newest first', () => {
+    const store = reload();
+    const customer = () => store.customers().find(({ id }) => id === 6)!;
+    const { name, company, email } = customer();
+    store.update(6, { name, company, email, status: 'Active' });
+    store.addNote(6, 'Signed');
+    const [note] = customer().notes;
+    store.removeNote(6, note.id);
+    expect(customer().notes).not.toContainEqual(note);
+    store.restoreNote(6, note);
+
+    expect(customer().notes[0]).toEqual(note);
+    expect(customer().activity.map(({ text }) => text)).toEqual([
+      'Note restored',
+      'Note deleted',
+      'Note added',
+      'Status changed from Lead to Active',
+      'Note added',
+      'Customer added',
+    ]);
+  });
+
+  it('adds empty notes and activity to customers saved before those existed', () => {
+    localStorage.setItem('sparta.customers', JSON.stringify([{ id: 1, name: 'Old' }]));
+    expect(reload().customers()).toEqual([{ id: 1, name: 'Old', notes: [], activity: [] }]);
   });
 
   it('starts from the sample customers when the saved data is unreadable', () => {

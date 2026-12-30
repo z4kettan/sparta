@@ -1,15 +1,15 @@
 import { Component, input, output } from '@angular/core';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEllipsis, lucidePencil, lucideTrash2 } from '@ng-icons/lucide';
-import { HlmAlertDialogImports } from '@spartan-ng/helm/alert-dialog';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmDropdownMenuImports } from '@spartan-ng/helm/dropdown-menu';
-import { Customer } from './customers.data';
+import { CustomerDeleteDialog } from './customer-delete-dialog';
+import type { Customer } from './customers.data';
 
 /** The menu at the end of a customer's row. Asks for confirmation before `remove` fires. */
 @Component({
   selector: 'app-customer-actions',
-  imports: [HlmAlertDialogImports, HlmButton, HlmDropdownMenuImports, NgIcon],
+  imports: [CustomerDeleteDialog, HlmButton, HlmDropdownMenuImports, NgIcon],
   providers: [provideIcons({ lucideEllipsis, lucidePencil, lucideTrash2 })],
   template: `
     <button
@@ -42,24 +42,12 @@ import { Customer } from './customers.data';
       </hlm-dropdown-menu>
     </ng-template>
 
-    <hlm-alert-dialog
-      #confirm="hlmAlertDialog"
-      [restoreFocus]="trigger"
-      (closed)="onClosed($event)"
-    >
-      <hlm-alert-dialog-content *hlmAlertDialogPortal="let ctx">
-        <hlm-alert-dialog-header>
-          <h2 hlmAlertDialogTitle>Delete {{ customer().name }}?</h2>
-          <p hlmAlertDialogDescription>This can’t be undone.</p>
-        </hlm-alert-dialog-header>
-        <hlm-alert-dialog-footer>
-          <button hlmAlertDialogCancel>Cancel</button>
-          <button hlmAlertDialogAction variant="destructive" (click)="confirm.close(true)">
-            Delete
-          </button>
-        </hlm-alert-dialog-footer>
-      </hlm-alert-dialog-content>
-    </hlm-alert-dialog>
+    <app-customer-delete-dialog
+      #confirm
+      [name]="customer().name"
+      [trigger]="trigger"
+      (confirmed)="remove.emit()"
+    />
   `,
 })
 export class CustomerActions {
@@ -68,8 +56,4 @@ export class CustomerActions {
   /** Emits the menu button, so focus can return to it after editing. */
   readonly edit = output<HTMLElement>();
   readonly remove = output();
-
-  protected onClosed(confirmed: unknown): void {
-    if (confirmed === true) this.remove.emit();
-  }
 }
