@@ -12,49 +12,21 @@
 
       <form [formRoot]="loginForm">
         <div hlmFieldGroup>
-          <div hlmField>
-            <label hlmFieldLabel for="email">Email</label>
-            <input
-              hlmInput
-              id="email"
-              type="email"
-              class="h-10"
-              autocomplete="email"
-              placeholder="name@example.com"
-              [formField]="loginForm.email"
-            />
-            @for (error of loginForm.email().errors(); track error.kind) {
-              <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
-            }
-          </div>
-
-          <div hlmField>
-            <label hlmFieldLabel for="password">Password</label>
-            <div hlmInputGroup class="h-10">
-              <input
-                hlmInputGroupInput
-                id="password"
-                autocomplete="current-password"
-                [type]="passwordType()"
-                [formField]="loginForm.password"
-              />
-              <div hlmInputGroupAddon align="inline-end">
-                <button
-                  hlmInputGroupButton
-                  size="icon-xs"
-                  aria-label="Show password"
-                  [attr.aria-pressed]="showPassword()"
-                  (click)="showPassword.set(!showPassword())"
-                >
-                  <ng-icon [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'" />
-                </button>
-              </div>
-            </div>
-            @for (error of loginForm.password().errors(); track error.kind) {
-              <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
-            }
-          </div>
-
+          <ui-text-field
+            label="Email"
+            type="email"
+            size="lg"
+            autocomplete="email"
+            placeholder="name@example.com"
+            [field]="loginForm.email"
+          />
+          <ui-text-field
+            label="Password"
+            type="password"
+            size="lg"
+            autocomplete="current-password"
+            [field]="loginForm.password"
+          />
           <button hlmBtn type="submit" size="lg" class="h-10 w-full">Sign in</button>
         </div>
       </form>

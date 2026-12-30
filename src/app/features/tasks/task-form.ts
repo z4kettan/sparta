@@ -1,12 +1,12 @@
 import { Component, inject, LOCALE_ID, signal } from '@angular/core';
 import { form, FormField, FormRoot, validate } from '@angular/forms/signals';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
+import { TextField } from '@common/text-field';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
 import { HlmDatePickerImports } from '@spartan-ng/helm/date-picker';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
-import { HlmInput } from '@spartan-ng/helm/input';
 import { daysFromToday, describeDay, fromDay, toDay } from '../../shared/day';
 import { CustomerStore } from '../customers/customer-store';
 import type { Task, TaskDetails } from './tasks.data';
@@ -29,7 +29,7 @@ export interface TaskFormContext {
     HlmDatePickerImports,
     HlmDialogImports,
     HlmFieldImports,
-    HlmInput,
+    TextField,
   ],
   templateUrl: './task-form.html',
 })

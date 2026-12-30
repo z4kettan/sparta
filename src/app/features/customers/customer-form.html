@@ -4,39 +4,15 @@
   </hlm-dialog-header>
 
   <div hlmFieldGroup>
-    <div hlmField>
-      <label hlmFieldLabel for="customer-name">Name</label>
-      <input
-        hlmInput
-        id="customer-name"
-        autocomplete="off"
-        aria-required="true"
-        [formField]="customerForm.name"
-      />
-      @for (error of customerForm.name().errors(); track error.kind) {
-        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
-      }
-    </div>
-
-    <div hlmField>
-      <label hlmFieldLabel for="customer-email">Email</label>
-      <input
-        hlmInput
-        id="customer-email"
-        type="email"
-        autocomplete="off"
-        aria-required="true"
-        [formField]="customerForm.email"
-      />
-      @for (error of customerForm.email().errors(); track error.kind) {
-        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
-      }
-    </div>
-
-    <div hlmField>
-      <label hlmFieldLabel for="customer-company">Company (optional)</label>
-      <input hlmInput id="customer-company" autocomplete="off" [formField]="customerForm.company" />
-    </div>
+    <ui-text-field label="Name" autocomplete="off" required [field]="customerForm.name" />
+    <ui-text-field
+      label="Email"
+      type="email"
+      autocomplete="off"
+      required
+      [field]="customerForm.email"
+    />
+    <ui-text-field label="Company (optional)" autocomplete="off" [field]="customerForm.company" />
 
     <div hlmField>
       <label hlmFieldLabel for="customer-status">Status</label>

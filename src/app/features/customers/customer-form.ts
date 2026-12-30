@@ -1,10 +1,10 @@
 import { Component, inject, signal } from '@angular/core';
 import { email, form, FormField, FormRoot, validate } from '@angular/forms/signals';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
+import { TextField } from '@common/text-field';
 import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
-import { HlmInput } from '@spartan-ng/helm/input';
 import { HlmSelectImports } from '@spartan-ng/helm/select';
 import { CustomerStore } from './customer-store';
 import { type Customer, CUSTOMER_STATUSES, type CustomerDetails } from './customers.data';
@@ -23,8 +23,8 @@ export interface CustomerFormContext {
     HlmButton,
     HlmDialogImports,
     HlmFieldImports,
-    HlmInput,
     HlmSelectImports,
+    TextField,
   ],
   templateUrl: './customer-form.html',
 })

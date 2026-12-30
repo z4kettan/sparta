@@ -4,19 +4,7 @@
   </hlm-dialog-header>
 
   <div hlmFieldGroup>
-    <div hlmField>
-      <label hlmFieldLabel for="task-title">Task</label>
-      <input
-        hlmInput
-        id="task-title"
-        autocomplete="off"
-        aria-required="true"
-        [formField]="taskForm.title"
-      />
-      @for (error of taskForm.title().errors(); track error.kind) {
-        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
-      }
-    </div>
+    <ui-text-field label="Task" autocomplete="off" required [field]="taskForm.title" />
 
     <div hlmField>
       <label hlmFieldLabel for="task-due">Due date (optional)</label>
