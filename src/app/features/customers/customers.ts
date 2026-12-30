@@ -10,6 +10,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { DataTable, TableCell, type TableColumn } from '@common/data-table';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucidePlus, lucideSearch } from '@ng-icons/lucide';
 import { toast } from '@spartan-ng/brain/sonner';
@@ -18,7 +19,6 @@ import { HlmButton } from '@spartan-ng/helm/button';
 import { HlmCardImports } from '@spartan-ng/helm/card';
 import { HlmEmptyImports } from '@spartan-ng/helm/empty';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
-import { HlmTableImports } from '@spartan-ng/helm/table';
 import { HlmToggleGroupImports } from '@spartan-ng/helm/toggle-group';
 import { PageHeading } from '../../shared/page-heading';
 import { CustomerActions } from './customer-actions';
@@ -36,16 +36,17 @@ const ALL = 'All';
     CurrencyPipe,
     CustomerActions,
     CustomerStatusBadge,
+    DataTable,
     HlmAvatarImports,
     HlmButton,
     HlmCardImports,
     HlmEmptyImports,
     HlmInputGroupImports,
-    HlmTableImports,
     HlmToggleGroupImports,
     NgIcon,
     PageHeading,
     RouterLink,
+    TableCell,
   ],
   providers: [provideIcons({ lucidePlus, lucideSearch })],
   host: { class: 'contents' },
@@ -60,6 +61,21 @@ export class Customers {
   protected readonly opened = inject(CustomerTransition).customerId;
   protected readonly statuses = [ALL, ...CUSTOMER_STATUSES];
   protected readonly initials = initials;
+  protected readonly keyOf = (customer: Customer) => customer.id;
+  protected readonly columns: TableColumn<Customer>[] = [
+    { id: 'name', label: 'Name', value: ({ name }) => name, sortable: true, class: 'font-medium' },
+    { id: 'company', label: 'Company', value: ({ company }) => company, sortable: true },
+    { id: 'email', label: 'Email', value: ({ email }) => email, class: 'text-muted-foreground' },
+    { id: 'status', label: 'Status', value: ({ status }) => status, sortable: true },
+    {
+      id: 'spent',
+      label: 'Total spent',
+      value: ({ spent }) => spent,
+      sortable: true,
+      align: 'end',
+    },
+    { id: 'actions', label: 'Actions', hideLabel: true, align: 'end' },
+  ];
 
   protected readonly search = signal('');
   protected readonly status = signal(ALL);

@@ -16,7 +16,6 @@ import { TaskList } from '../tasks/task-list';
 import { TaskStore } from '../tasks/task-store';
 import { CustomerActivity } from './customer-activity';
 import { CustomerContact } from './customer-contact';
-import { CustomerDeleteDialog } from './customer-delete-dialog';
 import { CustomerEditor } from './customer-editor';
 import { CustomerNotes } from './customer-notes';
 import { CustomerStatusBadge } from './customer-status-badge';
@@ -30,7 +29,6 @@ import { type Customer, initials } from './customers.data';
     CurrencyPipe,
     CustomerActivity,
     CustomerContact,
-    CustomerDeleteDialog,
     CustomerNotes,
     CustomerStatusBadge,
     HlmAvatarImports,
@@ -76,7 +74,8 @@ export class CustomerPage {
     this.editor.edit(customer, trigger).subscribe();
   }
 
-  protected async remove(customer: Customer): Promise<void> {
+  protected async remove(customer: Customer, trigger: HTMLElement): Promise<void> {
+    if (!(await this.editor.confirmRemove(customer, trigger))) return;
     // Leave first, so this page doesn't flash "Customer not found".
     await this.router.navigateByUrl('/customers', { replaceUrl: true });
     this.store.remove(customer.id);

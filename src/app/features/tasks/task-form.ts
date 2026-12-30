@@ -1,10 +1,10 @@
-import { Component, inject, LOCALE_ID, signal } from '@angular/core';
-import { form, FormField, FormRoot, validate } from '@angular/forms/signals';
+import { Component, computed, inject, LOCALE_ID, signal } from '@angular/core';
+import { form, FormRoot, validate } from '@angular/forms/signals';
 import { BrnDialogRef, injectBrnDialogContext } from '@spartan-ng/brain/dialog';
+import { ComboboxField } from '@common/combobox-field';
+import { DateField } from '@common/date-field';
 import { TextField } from '@common/text-field';
 import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmComboboxImports } from '@spartan-ng/helm/combobox';
-import { HlmDatePickerImports } from '@spartan-ng/helm/date-picker';
 import { HlmDialogImports } from '@spartan-ng/helm/dialog';
 import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { daysFromToday, describeDay, fromDay, toDay } from '../../shared/day';
@@ -22,11 +22,10 @@ export interface TaskFormContext {
 @Component({
   selector: 'app-task-form',
   imports: [
-    FormField,
+    ComboboxField,
+    DateField,
     FormRoot,
     HlmButton,
-    HlmComboboxImports,
-    HlmDatePickerImports,
     HlmDialogImports,
     HlmFieldImports,
     TextField,
@@ -37,9 +36,12 @@ export class TaskForm {
   private readonly dialog = inject<BrnDialogRef<TaskDetails>>(BrnDialogRef);
   private readonly context = injectBrnDialogContext<TaskFormContext>();
   private readonly locale = inject(LOCALE_ID);
+  private readonly store = inject(CustomerStore);
 
   protected readonly task = this.context.task;
-  protected readonly customers = inject(CustomerStore).customers;
+  protected readonly customers = computed(() =>
+    this.store.customers().map(({ id, name }) => ({ value: id, label: name })),
+  );
   protected readonly shortcuts = [
     { label: 'Today', date: daysFromToday(0) },
     { label: 'Tomorrow', date: daysFromToday(1) },
@@ -70,6 +72,4 @@ export class TaskForm {
   );
 
   protected readonly formatDate = (date: Date) => describeDay(toDay(date), this.locale);
-  protected readonly customerName = (id: number) =>
-    this.customers().find((customer) => customer.id === id)?.name ?? '';
 }

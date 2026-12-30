@@ -38,16 +38,16 @@
         <ng-icon name="lucidePencil" />
         Edit
       </button>
-      <button #deleteButton hlmBtn type="button" variant="destructive" (click)="confirm.open()">
+      <button
+        #deleteButton
+        hlmBtn
+        type="button"
+        variant="destructive"
+        (click)="remove(customer, deleteButton)"
+      >
         <ng-icon name="lucideTrash2" />
         Delete
       </button>
-      <app-customer-delete-dialog
-        #confirm
-        [name]="customer.name"
-        [trigger]="deleteButton"
-        (confirmed)="remove(customer)"
-      />
     </div>
   </div>
 

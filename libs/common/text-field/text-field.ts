@@ -1,12 +1,9 @@
 import { booleanAttribute, Component, computed, input, signal } from '@angular/core';
-import { type FieldTree, FormField } from '@angular/forms/signals';
+import { FormField } from '@angular/forms/signals';
+import { Field, FieldControl } from '@common/field';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideEye, lucideEyeOff } from '@ng-icons/lucide';
-import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmInputGroupImports } from '@spartan-ng/helm/input-group';
-import { errorMessage } from './error-message';
-
-let nextId = 0;
 
 /**
  * A text input with its label, hint and error messages.
@@ -18,12 +15,11 @@ let nextId = 0;
  */
 @Component({
   selector: 'ui-text-field',
-  imports: [FormField, HlmFieldImports, HlmInputGroupImports, NgIcon],
+  imports: [Field, FormField, HlmInputGroupImports, NgIcon],
   providers: [provideIcons({ lucideEye, lucideEyeOff })],
   host: { class: 'block' },
   template: `
-    <div hlmField>
-      <label hlmFieldLabel [for]="inputId()">{{ label() }}</label>
+    <ui-field [control]="this">
       <div hlmInputGroup [class]="size() === 'lg' ? 'h-10' : ''">
         <input
           hlmInputGroupInput
@@ -50,32 +46,20 @@ let nextId = 0;
           </div>
         }
       </div>
-      @if (hint(); as hint) {
-        <p hlmFieldDescription>{{ hint }}</p>
-      }
-      @for (error of field()().errors(); track error.kind) {
-        <hlm-field-error [validator]="error.kind">{{ errorMessage(error) }}</hlm-field-error>
-      }
-    </div>
+    </ui-field>
   `,
 })
-export class TextField {
-  readonly field = input.required<FieldTree<string>>();
-  readonly label = input.required<string>();
+export class TextField extends FieldControl<string> {
   /** A password field also gets a button to show the password. */
   readonly type = input<'text' | 'email' | 'password' | 'search' | 'tel' | 'url'>('text');
-  /** Help text under the input. */
-  readonly hint = input<string>();
   readonly placeholder = input<string>();
   readonly autocomplete = input<string>();
   readonly size = input<'default' | 'lg'>('default');
   /** Announces the field as required. Only needed when the form uses a custom rule for it. */
   readonly required = input(false, { transform: booleanAttribute });
-  readonly inputId = input(`ui-text-field-${nextId++}`);
 
   protected readonly revealed = signal(false);
   protected readonly shownType = computed(() =>
     this.type() === 'password' && this.revealed() ? 'text' : this.type(),
   );
-  protected readonly errorMessage = errorMessage;
 }

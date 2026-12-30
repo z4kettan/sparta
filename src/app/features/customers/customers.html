@@ -43,77 +43,61 @@
 
 <section hlmCard aria-label="Customer list">
   <div hlmCardContent>
-    @if (customers().length) {
-      <div hlmTableContainer tabindex="0" role="region" aria-label="Customers table">
-        <table hlmTable>
-          <thead hlmTHead>
-            <tr hlmTr>
-              <th hlmTh scope="col">Name</th>
-              <th hlmTh scope="col">Company</th>
-              <th hlmTh scope="col">Email</th>
-              <th hlmTh scope="col">Status</th>
-              <th hlmTh scope="col" class="text-end">Total spent</th>
-              <th hlmTh scope="col"><span class="sr-only">Actions</span></th>
-            </tr>
-          </thead>
-          <tbody hlmTBody>
-            @for (customer of customers(); track customer.id) {
-              <tr hlmTr [animate.enter]="customer.id === addedId() ? 'motion-highlight' : ''">
-                <td hlmTd class="font-medium">
-                  <div class="flex items-center gap-3">
-                    <hlm-avatar
-                      size="sm"
-                      aria-hidden="true"
-                      [class.vt-customer-avatar]="customer.id === opened()"
-                    >
-                      <span hlmAvatarFallback>{{ initials(customer.name) }}</span>
-                    </hlm-avatar>
-                    <a
-                      class="focus-visible:ring-ring/50 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3"
-                      [class.vt-customer-name]="customer.id === opened()"
-                      [routerLink]="['/customers', customer.id]"
-                      (click)="opened.set(customer.id)"
-                      >{{ customer.name }}</a
-                    >
-                  </div>
-                </td>
-                <td hlmTd>{{ customer.company }}</td>
-                <td hlmTd class="text-muted-foreground">{{ customer.email }}</td>
-                <td hlmTd>
-                  <app-customer-status-badge [status]="customer.status" />
-                </td>
-                <td hlmTd class="text-end tabular-nums">{{ customer.spent | currency }}</td>
-                <td hlmTd class="text-end">
-                  <app-customer-actions
-                    [customer]="customer"
-                    (edit)="edit(customer, $event)"
-                    (remove)="remove(customer)"
-                  />
-                </td>
-              </tr>
-            }
-          </tbody>
-        </table>
+    <ui-data-table
+      label="Customers"
+      [rows]="customers()"
+      [columns]="columns"
+      [rowKey]="keyOf"
+      [highlightedKey]="addedId()"
+    >
+      <div *uiCell="'name' of customers(); let customer" class="flex items-center gap-3">
+        <hlm-avatar
+          size="sm"
+          aria-hidden="true"
+          [class.vt-customer-avatar]="customer.id === opened()"
+        >
+          <span hlmAvatarFallback>{{ initials(customer.name) }}</span>
+        </hlm-avatar>
+        <a
+          class="focus-visible:ring-ring/50 rounded-sm underline-offset-4 outline-none hover:underline focus-visible:ring-3"
+          [class.vt-customer-name]="customer.id === opened()"
+          [routerLink]="['/customers', customer.id]"
+          (click)="opened.set(customer.id)"
+          >{{ customer.name }}</a
+        >
       </div>
-    } @else if (store.customers().length) {
-      <div hlmEmpty>
-        <div hlmEmptyHeader>
-          <h2 hlmEmptyTitle>No customers match</h2>
-          <p hlmEmptyDescription>Try another name or a different status.</p>
-        </div>
-        <div hlmEmptyContent>
-          <button hlmBtn type="button" variant="outline" (click)="clearFilters()">
-            Clear filters
-          </button>
-        </div>
+      <app-customer-status-badge
+        *uiCell="'status' of customers(); let customer"
+        [status]="customer.status"
+      />
+      <ng-container *uiCell="'spent' of customers(); let customer">{{
+        customer.spent | currency
+      }}</ng-container>
+      <app-customer-actions
+        *uiCell="'actions' of customers(); let customer"
+        [customer]="customer"
+        (edit)="edit(customer, $event)"
+        (remove)="remove(customer)"
+      />
+
+      <div uiTableEmpty hlmEmpty>
+        @if (store.customers().length) {
+          <div hlmEmptyHeader>
+            <h2 hlmEmptyTitle>No customers match</h2>
+            <p hlmEmptyDescription>Try another name or a different status.</p>
+          </div>
+          <div hlmEmptyContent>
+            <button hlmBtn type="button" variant="outline" (click)="clearFilters()">
+              Clear filters
+            </button>
+          </div>
+        } @else {
+          <div hlmEmptyHeader>
+            <h2 hlmEmptyTitle>No customers yet</h2>
+            <p hlmEmptyDescription>Use “Add customer” to create the first one.</p>
+          </div>
+        }
       </div>
-    } @else {
-      <div hlmEmpty>
-        <div hlmEmptyHeader>
-          <h2 hlmEmptyTitle>No customers yet</h2>
-          <p hlmEmptyDescription>Use “Add customer” to create the first one.</p>
-        </div>
-      </div>
-    }
+    </ui-data-table>
   </div>
 </section>

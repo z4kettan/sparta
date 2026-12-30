@@ -1,30 +1,24 @@
-import { Component, ElementRef, input, linkedSignal, output, viewChild } from '@angular/core';
-import { form, FormField, FormRoot } from '@angular/forms/signals';
+import { Component, input, linkedSignal, output } from '@angular/core';
+import { form, FormRoot } from '@angular/forms/signals';
+import { TextareaField } from '@common/textarea-field';
 import { HlmButton } from '@spartan-ng/helm/button';
-import { HlmFieldImports } from '@spartan-ng/helm/field';
 import { HlmKbdImports } from '@spartan-ng/helm/kbd';
-import { HlmTextarea } from '@spartan-ng/helm/textarea';
 
 /** The text box for writing a new note or changing an existing one. */
 @Component({
   selector: 'app-note-editor',
-  imports: [FormField, FormRoot, HlmButton, HlmFieldImports, HlmKbdImports, HlmTextarea],
+  imports: [FormRoot, HlmButton, HlmKbdImports, TextareaField],
   template: `
     <form #formElement class="flex flex-col gap-3" [formRoot]="noteForm">
-      <div hlmField>
-        <label hlmFieldLabel class="sr-only" [for]="editorId()">{{ label() }}</label>
-        <textarea
-          #textarea
-          hlmTextarea
-          rows="3"
-          class="field-sizing-content min-h-20"
-          placeholder="Write a note"
-          [id]="editorId()"
-          [formField]="noteForm.text"
-          (keydown.control.enter)="formElement.requestSubmit()"
-          (keydown.meta.enter)="formElement.requestSubmit()"
-        ></textarea>
-      </div>
+      <ui-textarea-field
+        hideLabel
+        placeholder="Write a note"
+        [label]="label()"
+        [inputId]="editorId()"
+        [field]="noteForm.text"
+        (keydown.control.enter)="formElement.requestSubmit()"
+        (keydown.meta.enter)="formElement.requestSubmit()"
+      />
       <div class="flex items-center gap-2">
         <button hlmBtn type="submit" size="sm">{{ submitLabel() }}</button>
         @if (cancellable()) {
@@ -42,8 +36,6 @@ import { HlmTextarea } from '@spartan-ng/helm/textarea';
   `,
 })
 export class NoteEditor {
-  private readonly textarea = viewChild.required<ElementRef<HTMLTextAreaElement>>('textarea');
-
   readonly editorId = input.required<string>();
   readonly label = input.required<string>();
   readonly submitLabel = input.required<string>();
@@ -66,7 +58,7 @@ export class NoteEditor {
   });
 
   focus(): void {
-    this.textarea().nativeElement.focus();
+    this.noteForm.text().focusBoundControl();
   }
 
   /** Empties the box, ready for the next note. */

@@ -32,7 +32,7 @@ async function setup() {
   const root: HTMLElement = fixture.nativeElement;
   const [emailInput, passwordInput] = root.querySelectorAll('input');
   const errors = () =>
-    [...root.querySelectorAll('[role=alert]:not([hidden])')].map((el) => el.textContent.trim());
+    [...root.querySelectorAll('[role=alert]')].map((el) => el.textContent.trim());
   const type = async (input: HTMLInputElement, value: string) => {
     input.value = value;
     input.dispatchEvent(new Event('input'));
@@ -46,9 +46,7 @@ describe('TextField', () => {
     const { fixture, root, emailInput, type } = await setup();
     expect(emailInput.labels?.[0].textContent).toBe('Email');
     expect(emailInput.getAttribute('aria-required')).toBe('true');
-    expect(emailInput.getAttribute('aria-describedby')).toBe(
-      root.querySelector('[data-slot=field-description]')?.id,
-    );
+    expect(emailInput.getAttribute('aria-describedby')).toBe(`${emailInput.id}-hint`);
     await type(emailInput, 'a@b.co');
     expect(fixture.componentInstance.model().email).toBe('a@b.co');
   });

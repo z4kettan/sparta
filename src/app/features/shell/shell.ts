@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import {
+  lucideBlocks,
   lucideLayoutDashboard,
   lucideListTodo,
   lucideLogOut,
@@ -32,7 +33,14 @@ import { UserMenu } from './user-menu';
     UserMenu,
   ],
   providers: [
-    provideIcons({ lucideLayoutDashboard, lucideListTodo, lucideLogOut, lucideMoon, lucideUsers }),
+    provideIcons({
+      lucideBlocks,
+      lucideLayoutDashboard,
+      lucideListTodo,
+      lucideLogOut,
+      lucideMoon,
+      lucideUsers,
+    }),
     provideHlmSidebarConfig({ closeMobileSidebarOnMenuButtonClick: true }),
   ],
   templateUrl: './shell.html',
@@ -47,6 +55,7 @@ export class Shell {
     { path: '/dashboard', label: 'Overview', icon: 'lucideLayoutDashboard' },
     { path: '/customers', label: 'Customers', icon: 'lucideUsers' },
     { path: '/tasks', label: 'Tasks', icon: 'lucideListTodo', due: this.dueTasks },
+    { path: '/components', label: 'Components', icon: 'lucideBlocks' },
   ];
 
   protected logOut(): void {

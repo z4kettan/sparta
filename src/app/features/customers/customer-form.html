@@ -14,21 +14,7 @@
     />
     <ui-text-field label="Company (optional)" autocomplete="off" [field]="customerForm.company" />
 
-    <div hlmField>
-      <label hlmFieldLabel for="customer-status">Status</label>
-      <hlm-select [formField]="customerForm.status">
-        <hlm-select-trigger buttonId="customer-status" class="w-full">
-          <hlm-select-value />
-        </hlm-select-trigger>
-        <hlm-select-content *hlmSelectPortal>
-          <hlm-select-group>
-            @for (status of statuses; track status) {
-              <hlm-select-item [value]="status">{{ status }}</hlm-select-item>
-            }
-          </hlm-select-group>
-        </hlm-select-content>
-      </hlm-select>
-    </div>
+    <ui-select-field label="Status" [options]="statuses" [field]="customerForm.status" />
   </div>
 
   <hlm-dialog-footer>

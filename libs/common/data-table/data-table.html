@@ -1,0 +1,118 @@
+@if (rows().length) {
+  <div hlmTableContainer tabindex="0" role="region" [attr.aria-label]="label()">
+    <table hlmTable>
+      <thead hlmTHead>
+        <tr hlmTr>
+          @if (selectable()) {
+            <th hlmTh scope="col" class="w-8">
+              <hlm-checkbox
+                aria-label="Select all rows"
+                [checked]="allSelected()"
+                [indeterminate]="someSelected()"
+                (checkedChange)="selectAll($event)"
+              />
+            </th>
+          }
+          @for (column of columns(); track column.id) {
+            <th
+              hlmTh
+              scope="col"
+              [class.text-end]="column.align === 'end'"
+              [attr.aria-sort]="ariaSort(column)"
+            >
+              @if (column.sortable) {
+                <button
+                  hlmBtn
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  [class]="column.align === 'end' ? '-me-2' : '-ms-2'"
+                  (click)="toggleSort(column)"
+                >
+                  {{ column.label }}
+                  <ng-icon [name]="sortIcon(column)" [class.opacity-50]="!ariaSort(column)" />
+                </button>
+              } @else {
+                <span [class.sr-only]="column.hideLabel">{{ column.label }}</span>
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody hlmTBody>
+        @for (row of visibleRows(); track rowKey()(row)) {
+          @let key = rowKey()(row);
+          <tr
+            hlmTr
+            [attr.data-state]="selected().has(key) ? 'selected' : null"
+            [animate.enter]="key === highlightedKey() ? 'motion-highlight' : ''"
+          >
+            @if (selectable()) {
+              <td hlmTd>
+                <hlm-checkbox
+                  [aria-label]="'Select ' + rowLabel()(row)"
+                  [checked]="selected().has(key)"
+                  (checkedChange)="select(key, $event)"
+                />
+              </td>
+            }
+            @for (column of columns(); track column.id) {
+              <td
+                hlmTd
+                [class]="column.class ?? ''"
+                [class.text-end]="column.align === 'end'"
+                [class.tabular-nums]="column.align === 'end'"
+              >
+                @if (templates().get(column.id); as template) {
+                  <ng-container
+                    [ngTemplateOutlet]="template"
+                    [ngTemplateOutletContext]="{ $implicit: row }"
+                  />
+                } @else {
+                  {{ column.value?.(row) }}
+                }
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (pageCount() > 1) {
+    <!-- aria-disabled keeps focus on the button at the first and last page. -->
+    <nav class="flex items-center gap-2 pt-4" [attr.aria-label]="label() + ' pages'">
+      <p class="text-muted-foreground me-auto text-sm tabular-nums" role="status">
+        {{ firstRow() + 1 }}–{{ firstRow() + visibleRows().length }} of {{ rows().length }}
+      </p>
+      <button
+        hlmBtn
+        type="button"
+        variant="outline"
+        size="icon"
+        class="aria-disabled:opacity-50"
+        aria-label="Previous page"
+        [attr.aria-disabled]="page() === 1"
+        (click)="goTo(page() - 1)"
+      >
+        <ng-icon name="lucideChevronLeft" class="rtl:rotate-180" />
+      </button>
+      <button
+        hlmBtn
+        type="button"
+        variant="outline"
+        size="icon"
+        class="aria-disabled:opacity-50"
+        aria-label="Next page"
+        [attr.aria-disabled]="page() === pageCount()"
+        (click)="goTo(page() + 1)"
+      >
+        <ng-icon name="lucideChevronRight" class="rtl:rotate-180" />
+      </button>
+    </nav>
+  }
+} @else {
+  <ng-content select="[uiTableEmpty]">
+    <p class="text-muted-foreground py-8 text-center text-sm">Nothing to show.</p>
+  </ng-content>
+}

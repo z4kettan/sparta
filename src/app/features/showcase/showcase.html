@@ -1,0 +1,83 @@
+<div class="flex flex-col gap-1">
+  <h1 appPageHeading>Components</h1>
+  <p class="text-muted-foreground text-sm">
+    The reusable parts from libs/common, ready to copy into a page
+  </p>
+</div>
+
+<section hlmCard aria-labelledby="form-fields">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle id="form-fields">Form fields</h2>
+    <p hlmCardDescription>Submit the form empty to see the errors</p>
+  </div>
+  <div hlmCardContent><app-showcase-form /></div>
+</section>
+
+<section hlmCard aria-labelledby="data-table">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle id="data-table">Data table</h2>
+    <p hlmCardDescription>Sorting, pages and row selection</p>
+  </div>
+  <div hlmCardContent><app-showcase-table /></div>
+</section>
+
+<div class="grid items-start gap-6 lg:grid-cols-2">
+  <section hlmCard aria-labelledby="accordion">
+    <div hlmCardHeader>
+      <h2 hlmCardTitle id="accordion">Accordion</h2>
+    </div>
+    <div hlmCardContent>
+      <ui-accordion>
+        @for (question of questions; track question.title) {
+          <ui-accordion-item [title]="question.title" [isOpened]="$first">
+            <p>{{ question.answer }}</p>
+          </ui-accordion-item>
+        }
+      </ui-accordion>
+    </div>
+  </section>
+
+  <section hlmCard aria-labelledby="modal">
+    <div hlmCardHeader>
+      <h2 hlmCardTitle id="modal">Modal</h2>
+      <p hlmCardDescription>A window for anything, and a ready-made question</p>
+    </div>
+    <div hlmCardContent class="flex flex-wrap items-center gap-2">
+      <button hlmBtn type="button" (click)="modalOpen.set(true)">Open modal</button>
+      <button hlmBtn type="button" variant="destructive" (click)="askToDelete()">
+        Delete listing
+      </button>
+      <p class="text-muted-foreground w-full text-sm" role="status">{{ answer() }}</p>
+    </div>
+  </section>
+</div>
+
+<section hlmCard class="min-w-0" aria-labelledby="carousel">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle id="carousel">Carousel</h2>
+    <p hlmCardDescription>Drag it, or use the buttons</p>
+  </div>
+  <div hlmCardContent>
+    <ui-carousel label="Buying steps" slideClass="sm:basis-1/2 lg:basis-1/3">
+      @for (step of steps; track step.title) {
+        <div *uiSlide class="bg-muted flex h-full min-h-36 flex-col gap-2 rounded-lg p-5">
+          <span class="text-2xl font-semibold tabular-nums">{{ $index + 1 }}</span>
+          <h3 class="font-medium">{{ step.title }}</h3>
+          <p class="text-muted-foreground text-sm">{{ step.text }}</p>
+        </div>
+      }
+    </ui-carousel>
+  </div>
+</section>
+
+<ui-modal
+  title="Share this listing"
+  description="Anyone with the link can see it."
+  size="md"
+  [(open)]="modalOpen"
+>
+  <p>Put any content here: text, a form, or a picture.</p>
+  <div uiModalFooter>
+    <button hlmBtn type="button" (click)="modalOpen.set(false)">Done</button>
+  </div>
+</ui-modal>
