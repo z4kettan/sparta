@@ -17,6 +17,8 @@
           "builder": "@angular/build:application",
           "options": {
             "browser": "src/main.ts",
+            "server": "src/main.server.ts",
+            "outputMode": "static",
             "tsConfig": "tsconfig.app.json",
             "assets": [
               {
@@ -51,7 +53,11 @@
                 "bundleName": "style-mira",
                 "inject": false
               },
-              { "input": "libs/theme/styles/luma.css", "bundleName": "style-luma", "inject": false }
+              {
+                "input": "libs/theme/styles/luma.css",
+                "bundleName": "style-luma",
+                "inject": false
+              }
             ]
           },
           "configurations": {
@@ -68,7 +74,15 @@
                   "maximumError": "8kB"
                 }
               ],
-              "outputHashing": "all"
+              "outputHashing": "all",
+              "optimization": {
+                "scripts": true,
+                "fonts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false
+                }
+              }
             },
             "development": {
               "optimization": false,

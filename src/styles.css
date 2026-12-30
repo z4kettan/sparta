@@ -1,4 +1,5 @@
 @import '../libs/theme/theme.css';
+@import './app/features/phones/brand.css';
 
 /* The dark login and loading panel. It stays dark in both themes. */
 @theme inline {

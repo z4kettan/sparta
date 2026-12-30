@@ -1,24 +1,26 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="style-nova">
 <head>
   <meta charset="utf-8">
   <title>Sparta</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- The style. Its name and the keys below match libs/theme/theme.ts. -->
+  <link rel="stylesheet" href="style-nova.css" data-style>
   <script>
-    // Before first paint: set dark mode, and start loading the saved style.
-    // The keys and the default style match libs/theme/theme.ts.
+    // Before first paint, switch to the saved style and to dark mode.
     (() => {
+      const root = document.documentElement;
+      const styles = ['nova', 'vega', 'lyra', 'maia', 'mira', 'luma'];
+      const style = localStorage.getItem('sparta.style');
+      if (styles.includes(style)) {
+        root.classList.replace('style-nova', `style-${style}`);
+        document.querySelector('link[data-style]').href = `style-${style}.css`;
+      }
       const saved = localStorage.getItem('sparta.theme');
       const dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.classList.toggle('dark', dark);
-
-      const link = document.createElement('link');
-      link.rel = 'preload';
-      link.as = 'style';
-      link.href = `style-${localStorage.getItem('sparta.style') ?? 'nova'}.css`;
-      document.head.append(link);
+      root.classList.toggle('dark', dark);
     })();
   </script>
 </head>

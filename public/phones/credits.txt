@@ -1,0 +1,53 @@
+The photos in this folder, from Wikimedia Commons. All were cropped and converted to WebP.
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+CC BY 3.0: https://creativecommons.org/licenses/by/3.0/
+CC0 1.0:   https://creativecommons.org/publicdomain/zero/1.0/
+share.jpg uses the same photo as hero.webp.
+
+hero.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Ultra_(512_GB;_12_GiB_RAM)_%22Phantom_Black%22_20240217_HOF07471-HDR_RAW-Export_000563cens.png
+
+galaxy-s23-ultra-lavender.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Ultra,_512_GB,_Lavender_mit_S-Pen_20230416_HOF00335_RAW-Export_cens.png
+
+galaxy-s23-ultra-black.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Ultra_(512_GB;_12_GiB_RAM)_%22Phantom_Black%22_20240217_HOF07492-HDR_RAW-Export_000566cens.png
+
+galaxy-a34.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A34_5G_20231122_HOF01928_RAW-Export_cens.png
+
+galaxy-a15.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A40_und_Samsung_Galaxy_A15_20240529_HOF7494_RAW-Export_cens_(cropped).png
+
+pixel-6-pro.webp
+  By Miyako Fujimiya, CC0
+  https://commons.wikimedia.org/wiki/File:Rear_view_of_Google_Pixel_6_Pro.jpg
+
+nothing-phone-2.webp
+  By Booredatwork.com, CC BY 3.0
+  https://commons.wikimedia.org/wiki/File:Nothing_phone_(2)_(Booredatwork.com)_001.png
+
+check-battery.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A40_HOF4171_RAW-Export.png
+
+check-camera.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A34_5G_20231122_HOF01939_RAW-Export_cens.png
+
+check-screen.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S23_Ultra_(512_GB;_12_GiB_RAM)_%22Phantom_Black%22_20240217_HOF07462-HDR_RAW-Export_000562.png
+
+check-port.webp
+  By PantheraLeo1359531, CC BY 4.0
+  https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_A34_5G_20231122_HOF01988-HDR_RAW-Export.png
+
+sell.webp
+  By Miyako Fujimiya, CC0
+  https://commons.wikimedia.org/wiki/File:Google_Pixel_6_Pro_with_accessory_box.jpg

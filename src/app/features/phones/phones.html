@@ -1,0 +1,98 @@
+<ui-site-header name="Relay" home="/phones" [links]="links">
+  <button
+    hlmBtn
+    type="button"
+    variant="ghost"
+    size="icon-lg"
+    aria-label="Dark mode"
+    [attr.aria-pressed]="theme.isDark()"
+    (click)="theme.setDark(!theme.isDark())"
+  >
+    <span class="contents dark:hidden"><ng-icon name="lucideMoon" /></span>
+    <span class="hidden dark:contents"><ng-icon name="lucideSun" /></span>
+  </button>
+  <a hlmBtn class="hidden h-10 px-4 sm:inline-flex" href="/phones#selling">Sell a phone</a>
+</ui-site-header>
+
+<main>
+  <ui-hero
+    title="Used phones, checked before you pay"
+    text="Sellers are verified, and every listing shows the battery health, the faults and photos of the actual phone."
+  >
+    <a hlmBtn class="h-12 px-6 text-base" href="/phones#list">Browse phones</a>
+    <a hlmBtn variant="outline" class="h-12 px-6 text-base" href="/phones#selling">Sell a phone</a>
+    <div uiHeroMedia class="bg-primary rounded-xl p-2 lg:py-20">
+      <img
+        class="hero-phone h-auto w-full"
+        ngSrc="/phones/hero.webp"
+        width="1200"
+        height="1060"
+        priority
+        alt="The back of a black Galaxy S23 Ultra, with its pen beside it"
+      />
+    </div>
+  </ui-hero>
+
+  <ui-section anchor="list" title="For sale now"><app-phone-list /></ui-section>
+
+  <ui-section
+    anchor="checks"
+    title="What gets checked"
+    text="Sellers follow the same list for every phone, and the results go in the listing."
+  >
+    <ui-scroll-story [parts]="checks" />
+  </ui-section>
+
+  <ui-section anchor="paying" title="Your money waits until you are happy">
+    <ui-steps [steps]="steps" />
+  </ui-section>
+
+  <ui-section anchor="quotes" title="From buyers and sellers">
+    <ui-testimonials class="motion-reveal" [quotes]="quotes" />
+  </ui-section>
+
+  <ui-section anchor="selling" title="What selling costs" text="Buyers never pay a fee.">
+    <ui-pricing class="motion-reveal" [plans]="plans" />
+  </ui-section>
+
+  <ui-section anchor="questions" title="Questions">
+    <ui-accordion class="max-w-3xl [&_button]:items-center [&_button]:py-5 [&_button]:text-lg">
+      @for (question of questions; track question.title) {
+        <ui-accordion-item [title]="question.title">
+          <p class="text-base">{{ question.answer }}</p>
+        </ui-accordion-item>
+      }
+    </ui-accordion>
+  </ui-section>
+
+  <ui-call-to-action
+    title="Got a phone in a drawer?"
+    text="Take six photos, answer the checklist and set your price. It takes about ten minutes."
+  >
+    <a
+      hlmBtn
+      class="bg-foreground text-background hover:bg-foreground/85 h-12 px-6 text-base"
+      href="/login"
+    >
+      List a phone
+    </a>
+    <img
+      uiCtaMedia
+      class="size-full max-h-96 object-cover lg:max-h-none"
+      ngSrc="/phones/sell.webp"
+      width="1100"
+      height="1100"
+      alt="A Pixel 6 Pro on a wooden floor, next to its box and case"
+    />
+  </ui-call-to-action>
+</main>
+
+<ui-site-footer name="Relay" [links]="links">
+  <p>Relay is an example site. The phones, prices and quotes are made up.</p>
+  <p>
+    Photos by PantheraLeo1359531, Booredatwork.com and Miyako Fujimiya, cropped.
+    <a class="text-foreground underline underline-offset-4" href="/phones/credits.txt">
+      Photo licences
+    </a>
+  </p>
+</ui-site-footer>

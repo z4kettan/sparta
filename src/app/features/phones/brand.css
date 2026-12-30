@@ -1,0 +1,49 @@
+@import '@fontsource-variable/schibsted-grotesk';
+
+/*
+ * The look of the phone marketplace. In a project of its own, these values would go straight into
+ * libs/theme/colors.css. Orange is only used behind dark text: on white it is too light to read.
+ */
+.brand-relay {
+  --background: oklch(0.99 0.002 260);
+  --foreground: oklch(0.2 0.012 260);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--foreground);
+  --primary: oklch(0.72 0.18 47);
+  --primary-foreground: oklch(0.2 0.03 47);
+  --muted: oklch(0.95 0.004 260);
+  --muted-foreground: oklch(0.47 0.015 260);
+  --border: oklch(0.89 0.006 260);
+  --input: oklch(0.89 0.006 260);
+  --ring: oklch(0.58 0.17 45);
+
+  min-height: 100dvh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'Schibsted Grotesk Variable', var(--font-sans);
+}
+.dark .brand-relay {
+  --background: oklch(0.17 0.01 260);
+  --foreground: oklch(0.96 0.004 260);
+  --card: oklch(0.21 0.012 260);
+  --muted: oklch(0.26 0.012 260);
+  --muted-foreground: oklch(0.73 0.012 260);
+  --border: oklch(0.31 0.012 260);
+  --input: oklch(0.36 0.012 260);
+  --ring: oklch(0.72 0.18 47);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.brand-relay) {
+    scroll-behavior: smooth;
+  }
+  /* The phone lands on its orange tile. */
+  .hero-phone {
+    animation: hero-phone 900ms var(--ease-spring) both;
+  }
+}
+@keyframes hero-phone {
+  from {
+    transform: translate(6%, -10%) rotate(5deg);
+  }
+}

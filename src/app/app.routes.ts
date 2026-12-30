@@ -10,6 +10,12 @@ export const routes: Routes = [
     loadComponent: () => import('./features/login/login').then((m) => m.Login),
   },
   {
+    // Public, and prerendered: see app.config.server.ts.
+    path: 'phones',
+    title: 'Relay: used phones, checked before you pay',
+    loadComponent: () => import('./features/phones/phones').then((m) => m.Phones),
+  },
+  {
     path: 'loading',
     title: 'Loading · Sparta',
     canActivate: [signedInGuard],
