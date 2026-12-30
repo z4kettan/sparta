@@ -1,0 +1,36 @@
+import { Routes } from '@angular/router';
+import { guestGuard, signedInGuard } from './core/auth.guards';
+
+export const routes: Routes = [
+  { path: '', pathMatch: 'full', redirectTo: 'login' },
+  {
+    path: 'login',
+    title: 'Sign in · Sparta',
+    canActivate: [guestGuard],
+    loadComponent: () => import('./features/login/login').then((m) => m.Login),
+  },
+  {
+    path: 'loading',
+    title: 'Loading · Sparta',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/loading/loading').then((m) => m.Loading),
+  },
+  {
+    path: '',
+    canActivate: [signedInGuard],
+    loadComponent: () => import('./features/shell/shell').then((m) => m.Shell),
+    children: [
+      {
+        path: 'dashboard',
+        title: 'Overview · Sparta',
+        loadComponent: () => import('./features/dashboard/dashboard').then((m) => m.Dashboard),
+      },
+      {
+        path: 'customers',
+        title: 'Customers · Sparta',
+        loadComponent: () => import('./features/customers/customers').then((m) => m.Customers),
+      },
+    ],
+  },
+  { path: '**', redirectTo: 'login' },
+];

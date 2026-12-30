@@ -1,0 +1,67 @@
+<div hlmSidebarWrapper>
+  <hlm-sidebar variant="inset" collapsible="icon">
+    <header hlmSidebarHeader>
+      <div class="flex h-8 items-center gap-2.5 overflow-hidden font-semibold">
+        <app-emblem class="md:vt-emblem size-8 shrink-0" />
+        <span class="group-data-[collapsible=icon]:hidden">Sparta</span>
+      </div>
+    </header>
+
+    <nav hlmSidebarContent aria-label="Main">
+      <div hlmSidebarGroup>
+        <ul hlmSidebarMenu>
+          @for (page of pages; track page.path) {
+            <li hlmSidebarMenuItem>
+              <a
+                hlmSidebarMenuButton
+                routerLinkActive
+                #link="routerLinkActive"
+                ariaCurrentWhenActive="page"
+                [routerLink]="page.path"
+                [isActive]="link.isActive"
+                [tooltip]="page.label"
+              >
+                <ng-icon [name]="page.icon" />
+                <span>{{ page.label }}</span>
+              </a>
+            </li>
+          }
+        </ul>
+      </div>
+    </nav>
+
+    <div hlmSidebarFooter>
+      <ul hlmSidebarMenu>
+        <li hlmSidebarMenuItem>
+          <button hlmSidebarMenuButton type="button" tooltip="Log out" (click)="logOut()">
+            <ng-icon name="lucideLogOut" />
+            <span>Log out</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+  </hlm-sidebar>
+
+  <main hlmSidebarInset class="min-w-0">
+    <div class="flex h-14 shrink-0 items-center gap-2 px-4 sm:px-6">
+      <button hlmSidebarTrigger type="button" class="-ms-1.5"></button>
+      <app-emblem class="vt-emblem size-7 md:hidden" />
+
+      <div class="ms-auto flex items-center gap-4">
+        <div class="flex items-center gap-2">
+          <ng-icon name="lucideMoon" class="text-muted-foreground" aria-hidden="true" />
+          <hlm-switch
+            aria-label="Dark mode"
+            [checked]="theme.isDark()"
+            (checkedChange)="theme.setDark($event)"
+          />
+        </div>
+        <app-user-menu (logOut)="logOut()" />
+      </div>
+    </div>
+
+    <div class="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 pt-4 pb-8 sm:px-6">
+      <router-outlet class="hidden" />
+    </div>
+  </main>
+</div>

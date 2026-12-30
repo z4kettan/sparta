@@ -1,0 +1,75 @@
+<main class="grid min-h-svh lg:grid-cols-2">
+  <section class="flex flex-col justify-center px-6 py-12 sm:px-12">
+    <div class="mx-auto flex w-full max-w-sm flex-col gap-8">
+      <app-emblem class="vt-emblem size-12 lg:hidden" />
+
+      <header class="flex flex-col gap-2">
+        <h1 class="text-3xl font-semibold tracking-tight text-balance">Sign in to Sparta</h1>
+        <p class="text-muted-foreground">
+          This is a demo. Any email works, with any password of 8 or more characters.
+        </p>
+      </header>
+
+      <form [formRoot]="loginForm">
+        <div hlmFieldGroup>
+          <div hlmField>
+            <label hlmFieldLabel for="email">Email</label>
+            <input
+              hlmInput
+              id="email"
+              type="email"
+              class="h-10"
+              autocomplete="email"
+              placeholder="name@example.com"
+              [formField]="loginForm.email"
+            />
+            @for (error of loginForm.email().errors(); track error.kind) {
+              <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+            }
+          </div>
+
+          <div hlmField>
+            <label hlmFieldLabel for="password">Password</label>
+            <div hlmInputGroup class="h-10">
+              <input
+                hlmInputGroupInput
+                id="password"
+                autocomplete="current-password"
+                [type]="passwordType()"
+                [formField]="loginForm.password"
+              />
+              <div hlmInputGroupAddon align="inline-end">
+                <button
+                  hlmInputGroupButton
+                  size="icon-xs"
+                  aria-label="Show password"
+                  [attr.aria-pressed]="showPassword()"
+                  (click)="showPassword.set(!showPassword())"
+                >
+                  <ng-icon [name]="showPassword() ? 'lucideEyeOff' : 'lucideEye'" />
+                </button>
+              </div>
+            </div>
+            @for (error of loginForm.password().errors(); track error.kind) {
+              <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+            }
+          </div>
+
+          <button hlmBtn type="submit" size="lg" class="h-10 w-full">Sign in</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <aside
+    class="vt-panel bg-brand text-brand-foreground relative hidden flex-col items-center justify-center overflow-hidden lg:flex"
+  >
+    <app-emblem class="vt-emblem size-56" />
+    <figure class="absolute inset-x-12 bottom-12 flex flex-col gap-1">
+      <blockquote class="text-lg">“With it, or on it.”</blockquote>
+      <figcaption class="text-brand-foreground/70 text-sm">
+        A Spartan mother, handing over the shield. Plutarch, Moralia
+      </figcaption>
+    </figure>
+  </aside>
+</main>
