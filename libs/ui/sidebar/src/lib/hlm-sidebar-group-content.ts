@@ -11,6 +11,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmSidebarGroupContent {
   constructor() {
-    classes(() => 'text-sm w-full');
+    classes(() => 'spartan-sidebar-group-content w-full');
   }
 }

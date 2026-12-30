@@ -12,7 +12,7 @@ export class HlmQuestionnaireActions {
   constructor() {
     classes(
       () =>
-        'min-h-11 gap-2 sm:min-h-8 grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center',
+        'spartan-questionnaire-actions grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center',
     );
   }
 }

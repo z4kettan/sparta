@@ -80,6 +80,6 @@ export class HlmInputOtp {
   );
 
   constructor() {
-    classes(() => 'gap-2 flex items-center has-disabled:opacity-50');
+    classes(() => 'spartan-input-otp flex items-center has-disabled:opacity-50');
   }
 }

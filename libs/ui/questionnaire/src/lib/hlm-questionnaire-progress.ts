@@ -36,7 +36,8 @@ export class HlmQuestionnaireProgress {
 
   constructor() {
     classes(
-      () => 'text-xs text-muted-foreground min-h-lh w-fit min-w-[14ch] font-medium tabular-nums',
+      () =>
+        'spartan-questionnaire-progress text-muted-foreground min-h-lh w-fit min-w-[14ch] font-medium tabular-nums',
     );
   }
 }

@@ -13,9 +13,6 @@ export function hlmChartTooltip<
   return {
     use: tooltip,
     ...options,
-    className: hlm(
-      '[--ts-chart-tooltip-background:var(--popover)] [--ts-chart-tooltip-border-radius:var(--radius)] [--ts-chart-tooltip-border:1px_solid_var(--border)] [--ts-chart-tooltip-color:var(--popover-foreground)] [--ts-chart-tooltip-font:500_var(--text-xs)/var(--text-xs--line-height)_var(--font-sans)] [--ts-chart-tooltip-padding:--spacing(1.5)_--spacing(2.5)] [--ts-chart-tooltip-shadow:var(--shadow-xl)]',
-      options.className,
-    ),
+    className: hlm('spartan-chart-tooltip', options.className),
   };
 }

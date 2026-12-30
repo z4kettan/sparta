@@ -38,19 +38,16 @@ import { classes } from '@spartan-ng/helm/utils';
     <div
       class="relative flex w-full items-center group-data-vertical:w-auto group-data-vertical:flex-col"
     >
-      <div
-        brnSliderTrack
-        class="bg-muted rounded-full data-horizontal:h-1 data-horizontal:w-full data-vertical:h-full data-vertical:w-1 relative grow overflow-hidden"
-      >
+      <div brnSliderTrack class="spartan-slider-track relative grow overflow-hidden">
         <div
-          class="bg-primary absolute select-none data-draggable-range:cursor-move data-horizontal:h-full data-vertical:w-full"
+          class="spartan-slider-range absolute select-none data-draggable-range:cursor-move data-horizontal:h-full data-vertical:w-full"
           brnSliderRange
         ></div>
       </div>
 
       @for (i of _slider.thumbIndexes(); track i) {
         <span
-          class="border-ring ring-ring/50 size-3 rounded-full border bg-white transition-[color,box-shadow] hover:ring-3 focus-visible:ring-3 focus-visible:outline-hidden active:ring-3 absolute block shrink-0 select-none after:absolute after:-inset-2"
+          class="spartan-slider-thumb absolute block shrink-0 select-none after:absolute after:-inset-2"
           brnSliderThumb
         ></span>
       }
@@ -58,7 +55,7 @@ import { classes } from '@spartan-ng/helm/utils';
 
     @if (_slider.showTicks()) {
       <div
-        class="px-1.5 group-data-vertical:px-0 group-data-vertical:py-1.5 text-muted-foreground mt-3 flex w-full items-start justify-between gap-1 text-xs font-medium group-data-horizontal:group-data-inverted:flex-row-reverse group-data-vertical:ms-3 group-data-vertical:mt-0 group-data-vertical:w-auto group-data-vertical:flex-col-reverse group-data-vertical:group-data-inverted:flex-col"
+        class="spartan-slider-ticks text-muted-foreground mt-3 flex w-full items-start justify-between gap-1 text-xs font-medium group-data-horizontal:group-data-inverted:flex-row-reverse group-data-vertical:ms-3 group-data-vertical:mt-0 group-data-vertical:w-auto group-data-vertical:flex-col-reverse group-data-vertical:group-data-inverted:flex-col"
       >
         <div
           *brnSliderTick="let tick; let formattedTick = formattedTick"

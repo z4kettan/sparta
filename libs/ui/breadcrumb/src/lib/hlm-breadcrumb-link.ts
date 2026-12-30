@@ -32,6 +32,6 @@ export class HlmBreadcrumbLink {
   public readonly link = input<RouterLink['routerLink']>();
 
   constructor() {
-    classes(() => 'hover:text-foreground transition-colors');
+    classes(() => 'spartan-breadcrumb-link');
   }
 }

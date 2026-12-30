@@ -11,6 +11,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmItemSeparator {
   constructor() {
-    classes(() => [hlmSeparatorClass, 'my-2']);
+    classes(() => [hlmSeparatorClass, 'spartan-item-separator']);
   }
 }

@@ -8,6 +8,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmPaginationContent {
   constructor() {
-    classes(() => 'gap-0.5 flex items-center');
+    classes(() => 'spartan-pagination-content flex items-center');
   }
 }

@@ -19,7 +19,7 @@ export class HlmMessage {
   constructor() {
     classes(
       () =>
-        'gap-2 text-sm group/message relative flex w-full min-w-0 data-[align=end]:flex-row-reverse',
+        'spartan-message group/message relative flex w-full min-w-0 data-[align=end]:flex-row-reverse',
     );
   }
 }

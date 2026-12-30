@@ -17,6 +17,6 @@ import { provideScrollbarOptions } from 'ngx-scrollbar';
 })
 export class HlmScrollArea {
   constructor() {
-    classes(() => 'rounded-md [--scrollbar-thumb-shape:9999px] block');
+    classes(() => 'spartan-scroll-area block');
   }
 }

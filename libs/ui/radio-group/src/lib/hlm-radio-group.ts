@@ -36,7 +36,7 @@ export class HlmRadioGroup {
 
   constructor() {
     classes(() => [
-      'grid gap-2',
+      'spartan-radio-group',
       this.userClass(),
       this._errorState() ? 'data-[invalid=true]:text-destructive' : '',
     ]);

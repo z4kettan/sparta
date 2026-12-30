@@ -1,0 +1,26 @@
+/* The look of the app. Import this once, at the top of the app's stylesheet. */
+/* The icon and overlay libraries add their own layers later. Named here, they rank below ours. */
+@layer theme, base, ng-icon, cdk-overlay, components, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/preflight.css' layer(base);
+@import 'tailwindcss/utilities.css';
+@import '@spartan-ng/brain/hlm-tailwind-preset.css';
+@import './colors.css';
+@import './motion.css';
+
+:root {
+  /* How round the corners are. 0 makes them square. The lyra style sets its own. */
+  --radius: 0.625rem;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}

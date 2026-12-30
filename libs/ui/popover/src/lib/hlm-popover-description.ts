@@ -8,6 +8,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmPopoverDescription {
   constructor() {
-    classes(() => 'text-muted-foreground');
+    classes(() => 'spartan-popover-description');
   }
 }

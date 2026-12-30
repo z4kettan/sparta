@@ -10,6 +10,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmDrawerDescription {
   constructor() {
-    classes(() => 'text-muted-foreground text-sm');
+    classes(() => 'spartan-drawer-description');
   }
 }

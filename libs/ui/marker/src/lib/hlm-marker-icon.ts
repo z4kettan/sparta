@@ -11,6 +11,8 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmMarkerIcon {
   constructor() {
-    classes(() => "size-4 shrink-0 [&_ng-icon:not([class*='text-'])]:text-[length:--spacing(4)]");
+    classes(
+      () => "spartan-marker-icon [&_ng-icon:not([class*='text-'])]:text-[length:--spacing(4)]",
+    );
   }
 }

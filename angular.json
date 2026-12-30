@@ -24,7 +24,35 @@
                 "input": "public"
               }
             ],
-            "styles": ["src/styles.css"]
+            "styles": [
+              "src/styles.css",
+              {
+                "input": "libs/theme/styles/nova.css",
+                "bundleName": "style-nova",
+                "inject": false
+              },
+              {
+                "input": "libs/theme/styles/vega.css",
+                "bundleName": "style-vega",
+                "inject": false
+              },
+              {
+                "input": "libs/theme/styles/lyra.css",
+                "bundleName": "style-lyra",
+                "inject": false
+              },
+              {
+                "input": "libs/theme/styles/maia.css",
+                "bundleName": "style-maia",
+                "inject": false
+              },
+              {
+                "input": "libs/theme/styles/mira.css",
+                "bundleName": "style-mira",
+                "inject": false
+              },
+              { "input": "libs/theme/styles/luma.css", "bundleName": "style-luma", "inject": false }
+            ]
           },
           "configurations": {
             "production": {
@@ -65,7 +93,7 @@
         "test": {
           "builder": "@angular/build:unit-test",
           "options": {
-            "include": ["**/*.spec.ts", "../libs/common/**/*.spec.ts"]
+            "include": ["**/*.spec.ts", "../libs/{common,theme}/**/*.spec.ts"]
           }
         }
       }

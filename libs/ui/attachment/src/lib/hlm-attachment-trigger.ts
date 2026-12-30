@@ -19,6 +19,6 @@ export class HlmAttachmentTrigger {
   );
 
   constructor() {
-    classes(() => 'absolute inset-0 z-10 outline-none');
+    classes(() => 'spartan-attachment-trigger');
   }
 }

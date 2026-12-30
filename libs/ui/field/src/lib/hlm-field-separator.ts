@@ -12,7 +12,7 @@ import { classes } from '@spartan-ng/helm/utils';
     <hlm-separator class="absolute inset-0 top-1/2" />
     <span
       data-slot="field-separator-content"
-      class="text-muted-foreground px-2 bg-background relative mx-auto block w-fit"
+      class="spartan-field-separator-content bg-background relative mx-auto block w-fit"
     >
       <ng-content />
     </span>
@@ -20,6 +20,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmFieldSeparator {
   constructor() {
-    classes(() => '-my-2 h-5 text-sm group-data-[variant=outline]/field-group:-mb-2 relative');
+    classes(() => 'spartan-field-separator relative');
   }
 }

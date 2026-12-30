@@ -12,7 +12,7 @@ import { classes } from '@spartan-ng/helm/utils';
 export class HlmComboboxChipRemove {
   constructor() {
     classes(() => [
-      '-ms-1 opacity-50 hover:opacity-100',
+      'spartan-combobox-chip-remove',
       buttonVariants({ variant: 'ghost', size: 'icon-xs' }),
     ]);
   }

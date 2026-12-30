@@ -7,6 +7,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmSelectValuesContent {
   constructor() {
-    classes(() => 'gap-2 flex');
+    classes(() => 'spartan-select-values-content flex');
   }
 }

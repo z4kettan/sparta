@@ -10,7 +10,7 @@ export class HlmMessageAvatar {
   constructor() {
     classes(
       () =>
-        'bg-muted min-w-8 rounded-full flex w-fit shrink-0 items-center justify-center self-end overflow-hidden group-has-data-[slot=message-footer]/message:-translate-y-8',
+        'spartan-message-avatar flex w-fit shrink-0 items-center justify-center self-end overflow-hidden group-has-data-[slot=message-footer]/message:-translate-y-8',
     );
   }
 }

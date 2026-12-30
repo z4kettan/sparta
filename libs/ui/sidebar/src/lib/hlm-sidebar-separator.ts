@@ -13,6 +13,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmSidebarSeparator {
   constructor() {
-    classes(() => 'bg-sidebar-border mx-2 w-auto');
+    classes(() => 'spartan-sidebar-separator w-auto');
   }
 }

@@ -5,11 +5,13 @@ import {
   withComponentInputBinding,
   withViewTransitions,
 } from '@angular/router';
+import { provideTheme } from '@theme';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideTheme(),
     provideRouter(
       routes,
       withComponentInputBinding(),

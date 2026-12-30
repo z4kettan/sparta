@@ -14,11 +14,11 @@ import { classes } from '@spartan-ng/helm/utils';
   },
   template: `
     @if (showIcon()) {
-      <hlm-skeleton data-sidebar="menu-skeleton-icon" class="size-4 rounded-md" />
+      <hlm-skeleton data-sidebar="menu-skeleton-icon" class="spartan-sidebar-menu-skeleton-icon" />
     } @else {
       <hlm-skeleton
         data-sidebar="menu-skeleton-text"
-        class="h-4 max-w-(--skeleton-width) flex-1"
+        class="spartan-sidebar-menu-skeleton-text max-w-(--skeleton-width) flex-1"
         [style.--skeleton-width]="_width"
       />
     }
@@ -29,6 +29,6 @@ export class HlmSidebarMenuSkeleton {
   protected readonly _width = `${Math.floor(Math.random() * 40) + 50}%`;
 
   constructor() {
-    classes(() => 'h-8 gap-2 rounded-md px-2 flex items-center');
+    classes(() => 'spartan-sidebar-menu-skeleton flex items-center');
   }
 }

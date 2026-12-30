@@ -46,7 +46,7 @@ export class HlmCodeBlockCopyButton {
   );
 
   constructor() {
-    classes(() => '');
+    classes(() => 'spartan-code-block-copy-button');
 
     effect((onCleanup) => {
       if (!this._copied()) return;

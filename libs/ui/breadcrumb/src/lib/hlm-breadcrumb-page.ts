@@ -13,6 +13,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmBreadcrumbPage {
   constructor() {
-    classes(() => 'text-foreground font-normal');
+    classes(() => 'spartan-breadcrumb-page');
   }
 }

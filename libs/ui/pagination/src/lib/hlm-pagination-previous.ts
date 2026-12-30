@@ -31,7 +31,7 @@ import { injectHlmPaginationConfig } from './hlm-pagination.token';
         [size]="_size()"
         [attr.aria-label]="ariaLabel()"
       >
-        <ng-icon name="lucideChevronLeft" class="rtl:rotate-180" />
+        <ng-icon name="lucideChevronLeft" class="spartan-rtl-flip" />
         <span [class]="_labelClass()">{{ text() }}</span>
       </button>
     } @else {
@@ -44,7 +44,7 @@ import { injectHlmPaginationConfig } from './hlm-pagination.token';
         [size]="_size()"
         [attr.aria-label]="ariaLabel()"
       >
-        <ng-icon name="lucideChevronLeft" class="" />
+        <ng-icon name="lucideChevronLeft" class="spartan-rtl-flip" />
         <span [class]="_labelClass()">{{ text() }}</span>
       </a>
     }
@@ -72,7 +72,7 @@ export class HlmPaginationPrevious {
     transform: booleanAttribute,
   });
   protected readonly _labelClass = computed(() =>
-    hlm(this.iconOnly() ? 'sr-only' : 'hidden sm:block'),
+    hlm(this.iconOnly() ? 'sr-only' : 'spartan-pagination-previous-text hidden sm:block'),
   );
 
   protected readonly _size = computed<ButtonVariants['size']>(() =>
@@ -80,6 +80,6 @@ export class HlmPaginationPrevious {
   );
 
   protected readonly _computedClass = computed(() =>
-    hlm(!this.iconOnly() && 'ps-1.5!', this.userClass()),
+    hlm(!this.iconOnly() && 'spartan-pagination-previous', this.userClass()),
   );
 }

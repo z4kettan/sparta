@@ -8,9 +8,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmFieldTitle {
   constructor() {
-    classes(
-      () =>
-        'gap-2 text-sm leading-snug font-medium group-data-[disabled=true]/field:opacity-50 flex w-fit items-center',
-    );
+    classes(() => 'spartan-field-title flex w-fit items-center');
   }
 }

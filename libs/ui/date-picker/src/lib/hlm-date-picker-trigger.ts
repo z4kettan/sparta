@@ -77,7 +77,7 @@ export class HlmDatePickerTrigger implements BrnDatePickerTriggerBase {
 
   public readonly userClass = input<ClassValue>('', { alias: 'class' });
   protected readonly _computedClass = computed(() =>
-    hlm('data-placeholder:text-muted-foreground justify-between', this.userClass()),
+    hlm('spartan-date-picker-trigger justify-between', this.userClass()),
   );
 
   protected readonly _isPlaceholder = computed(() => !this._datePicker.hasDate());

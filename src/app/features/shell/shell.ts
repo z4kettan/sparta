@@ -7,13 +7,14 @@ import {
   lucideListTodo,
   lucideLogOut,
   lucideMoon,
+  lucideSettings,
   lucideUsers,
 } from '@ng-icons/lucide';
 import { HlmSidebarImports, provideHlmSidebarConfig } from '@spartan-ng/helm/sidebar';
 import { HlmToaster } from '@spartan-ng/helm/sonner';
 import { HlmSwitch } from '@spartan-ng/helm/switch';
+import { Theme } from '@theme';
 import { Auth } from '../../core/auth';
-import { Theme } from '../../core/theme';
 import { Emblem } from '../../shared/emblem';
 import { TaskStore } from '../tasks/task-store';
 import { UserMenu } from './user-menu';
@@ -39,6 +40,7 @@ import { UserMenu } from './user-menu';
       lucideListTodo,
       lucideLogOut,
       lucideMoon,
+      lucideSettings,
       lucideUsers,
     }),
     provideHlmSidebarConfig({ closeMobileSidebarOnMenuButtonClick: true }),
@@ -56,6 +58,7 @@ export class Shell {
     { path: '/customers', label: 'Customers', icon: 'lucideUsers' },
     { path: '/tasks', label: 'Tasks', icon: 'lucideListTodo', due: this.dueTasks },
     { path: '/components', label: 'Components', icon: 'lucideBlocks' },
+    { path: '/settings', label: 'Settings', icon: 'lucideSettings' },
   ];
 
   protected logOut(): void {

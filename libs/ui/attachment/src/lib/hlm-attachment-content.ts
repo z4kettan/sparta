@@ -10,7 +10,7 @@ export class HlmAttachmentContent {
   constructor() {
     classes(
       () =>
-        'min-w-0 flex-1 leading-tight max-w-full group-data-[orientation=vertical]/attachment:px-1',
+        'spartan-attachment-content max-w-full group-data-[orientation=vertical]/attachment:px-1',
     );
   }
 }

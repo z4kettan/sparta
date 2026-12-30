@@ -10,6 +10,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmQuestionnaireChoiceDescription {
   constructor() {
-    classes(() => 'text-muted-foreground');
+    classes(() => 'spartan-questionnaire-choice-description');
   }
 }

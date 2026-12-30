@@ -8,6 +8,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmCardContent {
   constructor() {
-    classes(() => 'px-(--card-spacing)');
+    classes(() => 'spartan-card-content');
   }
 }

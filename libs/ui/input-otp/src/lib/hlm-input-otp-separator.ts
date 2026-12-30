@@ -17,6 +17,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmInputOtpSeparator {
   constructor() {
-    classes(() => "[&_ng-icon:not([class*='text-'])]:text-[length:--spacing(4)] flex items-center");
+    classes(() => 'spartan-input-otp-separator flex items-center');
   }
 }

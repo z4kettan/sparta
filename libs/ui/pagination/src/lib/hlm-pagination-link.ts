@@ -41,7 +41,7 @@ export class HlmPaginationLink {
 
   constructor() {
     classes(() => [
-      'relative',
+      'spartan-pagination-link relative',
       buttonVariants({
         variant: this.isActive() ? 'outline' : 'ghost',
         size: this.size(),

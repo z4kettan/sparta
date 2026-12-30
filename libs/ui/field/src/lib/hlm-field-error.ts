@@ -88,7 +88,7 @@ export class HlmFieldError implements OnDestroy {
     : null;
 
   constructor() {
-    classes(() => 'text-destructive text-sm font-normal');
+    classes(() => 'spartan-field-error font-normal');
   }
 
   ngOnDestroy() {

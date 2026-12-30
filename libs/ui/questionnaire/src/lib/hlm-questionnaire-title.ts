@@ -12,9 +12,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmQuestionnaireTitle {
   constructor() {
-    classes(
-      () =>
-        'text-base leading-snug font-medium [&:not(:has(~[data-slot=questionnaire-description]))]:mb-4 text-pretty',
-    );
+    classes(() => 'spartan-questionnaire-title text-pretty');
   }
 }

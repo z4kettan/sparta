@@ -32,7 +32,7 @@ import { injectHlmPaginationConfig } from './hlm-pagination.token';
         [attr.aria-label]="ariaLabel()"
       >
         <span [class]="_labelClass()">{{ text() }}</span>
-        <ng-icon name="lucideChevronRight" class="rtl:rotate-180" />
+        <ng-icon name="lucideChevronRight" class="spartan-rtl-flip" />
       </button>
     } @else {
       <a
@@ -45,7 +45,7 @@ import { injectHlmPaginationConfig } from './hlm-pagination.token';
         [attr.aria-label]="ariaLabel()"
       >
         <span [class]="_labelClass()">{{ text() }}</span>
-        <ng-icon name="lucideChevronRight" class="" />
+        <ng-icon name="lucideChevronRight" class="spartan-rtl-flip" />
       </a>
     }
   `,
@@ -78,6 +78,6 @@ export class HlmPaginationNext {
   );
 
   protected readonly _computedClass = computed(() =>
-    hlm(!this.iconOnly() && 'pe-1.5!', this.userClass()),
+    hlm(!this.iconOnly() && 'spartan-pagination-next', this.userClass()),
   );
 }

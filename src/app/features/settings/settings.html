@@ -1,0 +1,38 @@
+<div class="flex flex-col gap-1">
+  <h1 appPageHeading>Settings</h1>
+  <p class="text-muted-foreground text-sm">Saved in this browser</p>
+</div>
+
+<section hlmCard aria-labelledby="style">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle id="style">Style</h2>
+    <p hlmCardDescription>Changes the shape, size and spacing of every component</p>
+  </div>
+  <div hlmCardContent><ui-theme-picker /></div>
+</section>
+
+<section hlmCard aria-labelledby="preview">
+  <div hlmCardHeader>
+    <h2 hlmCardTitle id="preview">Preview</h2>
+    <p hlmCardDescription>A few components in the style you picked</p>
+  </div>
+  <div hlmCardContent class="grid items-start gap-6 md:grid-cols-2">
+    <div class="flex flex-col gap-4">
+      <ui-text-field label="Name" [field]="sample.name" />
+      <ui-checkbox-field label="Email me updates" [field]="sample.updates" />
+    </div>
+    <div class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center gap-2">
+        <button hlmBtn type="button">Save</button>
+        <button hlmBtn type="button" variant="outline">Cancel</button>
+        <button hlmBtn type="button" variant="secondary">Share</button>
+        <button hlmBtn type="button" variant="destructive">Delete</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <span hlmBadge>New</span>
+        <span hlmBadge variant="secondary">Draft</span>
+        <span hlmBadge variant="outline">Archived</span>
+      </div>
+    </div>
+  </div>
+</section>

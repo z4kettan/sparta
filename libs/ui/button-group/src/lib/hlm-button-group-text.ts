@@ -10,9 +10,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmButtonGroupText {
   constructor() {
-    classes(
-      () =>
-        "bg-muted gap-2 rounded-lg border px-2.5 text-sm font-medium [&_ng-icon:not([class*='text-'])]:text-[length:--spacing(4)] flex items-center [&_ng-icon]:pointer-events-none",
-    );
+    classes(() => 'spartan-button-group-text flex items-center [&_ng-icon]:pointer-events-none');
   }
 }

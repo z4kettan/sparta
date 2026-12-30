@@ -59,7 +59,7 @@ import { injectHlmSidebarConfig } from './hlm-sidebar.token';
         <div
           data-sidebar="sidebar"
           data-slot="sidebar-inner"
-          class="bg-sidebar group-data-[variant=floating]:ring-sidebar-border group-data-[variant=floating]:rounded-lg group-data-[variant=floating]:shadow-sm group-data-[variant=floating]:ring-1 flex size-full flex-col"
+          class="spartan-sidebar-inner flex size-full flex-col"
         >
           <ng-container *ngTemplateOutlet="contentContainer" />
         </div>
@@ -81,7 +81,7 @@ export class HlmSidebar {
 
   protected readonly _sidebarGapComputedClass = computed(() =>
     hlm(
-      'transition-[width] duration-200 ease-linear relative w-(--sidebar-width) bg-transparent',
+      'spartan-sidebar-gap relative w-(--sidebar-width) bg-transparent',
       'group-data-[collapsible=offcanvas]:w-0',
       'group-data-[side=right]:rotate-180',
       this.variant() === 'floating' || this.variant() === 'inset'

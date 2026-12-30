@@ -10,9 +10,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmAlertDialogDescription {
   constructor() {
-    classes(
-      () =>
-        'text-muted-foreground *:[a]:hover:text-foreground text-sm text-balance md:text-pretty *:[a]:underline *:[a]:underline-offset-3',
-    );
+    classes(() => 'spartan-alert-dialog-description');
   }
 }

@@ -10,9 +10,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmComboboxStatus {
   constructor() {
-    classes(
-      () =>
-        'text-muted-foreground gap-2 px-2.5 py-2 text-sm flex w-full items-center justify-center text-center',
-    );
+    classes(() => 'spartan-combobox-status flex w-full items-center justify-center text-center');
   }
 }

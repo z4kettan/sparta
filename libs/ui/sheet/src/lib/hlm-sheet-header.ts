@@ -8,6 +8,6 @@ import { classes } from '@spartan-ng/helm/utils';
 })
 export class HlmSheetHeader {
   constructor() {
-    classes(() => 'gap-0.5 p-4 flex flex-col');
+    classes(() => 'spartan-sheet-header flex flex-col');
   }
 }

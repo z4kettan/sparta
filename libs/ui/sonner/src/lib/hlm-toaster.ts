@@ -120,7 +120,7 @@ export class HlmToaster {
       ...options,
       classes: {
         ...options?.classes,
-        toast: hlm('rounded-2xl!', options?.classes?.toast),
+        toast: hlm('spartan-toast', options?.classes?.toast),
       },
     };
   });

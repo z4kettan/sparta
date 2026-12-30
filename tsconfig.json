@@ -13,6 +13,8 @@
     "module": "preserve",
     "paths": {
       "@common/*": ["./libs/common/*/index.ts"],
+      "@theme": ["./libs/theme/index.ts"],
+      "@theme/picker": ["./libs/theme/theme-picker.ts"],
       "@spartan-ng/helm/accordion": ["./libs/ui/accordion/src/index.ts"],
       "@spartan-ng/helm/alert": ["./libs/ui/alert/src/index.ts"],
       "@spartan-ng/helm/alert-dialog": ["./libs/ui/alert-dialog/src/index.ts"],
