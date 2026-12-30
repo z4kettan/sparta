@@ -66,7 +66,7 @@ for (const file of styleFiles) {
   await save(
     join(root, 'libs/theme/styles', `${name}.css`),
     `/* Spartan's ${name} style. Written by sync-spartan.mjs. */
-@layer theme, base, ng-icon, cdk-overlay, components, utilities;
+@layer theme, base, legacy, ng-icon, cdk-overlay, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/utilities.css' source(none);
 @import '@spartan-ng/brain/hlm-tailwind-preset.css';

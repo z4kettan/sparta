@@ -1,6 +1,6 @@
 /* The look of the app. Import this once, at the top of the app's stylesheet. */
 /* The icon and overlay libraries add their own layers later. Named here, they rank below ours. */
-@layer theme, base, ng-icon, cdk-overlay, components, utilities;
+@layer theme, base, legacy, ng-icon, cdk-overlay, components, utilities;
 @import 'tailwindcss/theme.css' layer(theme);
 @import 'tailwindcss/preflight.css' layer(base);
 @import 'tailwindcss/utilities.css';
