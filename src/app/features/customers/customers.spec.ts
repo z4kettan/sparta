@@ -2,6 +2,8 @@ import { TestBed } from '@angular/core/testing';
 import { Customers } from './customers';
 
 describe('Customers', () => {
+  beforeEach(() => localStorage.clear());
+
   async function setup() {
     const fixture = TestBed.createComponent(Customers);
     await fixture.whenStable();

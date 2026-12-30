@@ -3,6 +3,7 @@ import { Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/rou
 import { NgIcon, provideIcons } from '@ng-icons/core';
 import { lucideLayoutDashboard, lucideLogOut, lucideMoon, lucideUsers } from '@ng-icons/lucide';
 import { HlmSidebarImports, provideHlmSidebarConfig } from '@spartan-ng/helm/sidebar';
+import { HlmToaster } from '@spartan-ng/helm/sonner';
 import { HlmSwitch } from '@spartan-ng/helm/switch';
 import { Auth } from '../../core/auth';
 import { Theme } from '../../core/theme';
@@ -16,6 +17,7 @@ import { UserMenu } from './user-menu';
     Emblem,
     HlmSidebarImports,
     HlmSwitch,
+    HlmToaster,
     NgIcon,
     RouterLink,
     RouterLinkActive,

@@ -1,6 +1,6 @@
-/** Made-up sample data. Replace with API calls when there is a backend. */
+export const CUSTOMER_STATUSES = ['Lead', 'Active', 'Inactive'] as const;
 
-export type CustomerStatus = 'Lead' | 'Active' | 'Inactive';
+export type CustomerStatus = (typeof CUSTOMER_STATUSES)[number];
 
 export interface Customer {
   id: number;
@@ -11,7 +11,11 @@ export interface Customer {
   spent: number;
 }
 
-export const CUSTOMERS: readonly Customer[] = [
+/** The part of a customer that people fill in. */
+export type CustomerDetails = Pick<Customer, 'name' | 'company' | 'email' | 'status'>;
+
+/** Made-up customers to start with. */
+export const SAMPLE_CUSTOMERS: readonly Customer[] = [
   {
     id: 1,
     name: 'Helena Marsh',

@@ -1,0 +1,62 @@
+<form class="flex flex-col gap-4" [formRoot]="customerForm">
+  <hlm-dialog-header>
+    <h2 hlmDialogTitle>{{ customer ? 'Edit customer' : 'Add customer' }}</h2>
+  </hlm-dialog-header>
+
+  <div hlmFieldGroup>
+    <div hlmField>
+      <label hlmFieldLabel for="customer-name">Name</label>
+      <input
+        hlmInput
+        id="customer-name"
+        autocomplete="off"
+        aria-required="true"
+        [formField]="customerForm.name"
+      />
+      @for (error of customerForm.name().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+      }
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="customer-email">Email</label>
+      <input
+        hlmInput
+        id="customer-email"
+        type="email"
+        autocomplete="off"
+        aria-required="true"
+        [formField]="customerForm.email"
+      />
+      @for (error of customerForm.email().errors(); track error.kind) {
+        <hlm-field-error [validator]="error.kind">{{ error.message }}</hlm-field-error>
+      }
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="customer-company">Company (optional)</label>
+      <input hlmInput id="customer-company" autocomplete="off" [formField]="customerForm.company" />
+    </div>
+
+    <div hlmField>
+      <label hlmFieldLabel for="customer-status">Status</label>
+      <hlm-select [formField]="customerForm.status">
+        <hlm-select-trigger buttonId="customer-status" class="w-full">
+          <hlm-select-value />
+        </hlm-select-trigger>
+        <hlm-select-content *hlmSelectPortal>
+          <hlm-select-group>
+            @for (status of statuses; track status) {
+              <hlm-select-item [value]="status">{{ status }}</hlm-select-item>
+            }
+          </hlm-select-group>
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+  </div>
+
+  <hlm-dialog-footer>
+    <button hlmBtn type="button" variant="outline" hlmDialogClose>Cancel</button>
+    <button hlmBtn type="submit">{{ customer ? 'Save changes' : 'Add customer' }}</button>
+  </hlm-dialog-footer>
+</form>
