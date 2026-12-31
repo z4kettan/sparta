@@ -16,6 +16,7 @@ export const buttonVariants = cva(
         ghost: 'spartan-button-variant-ghost',
         destructive: 'spartan-button-variant-destructive',
         link: 'spartan-button-variant-link',
+        success: 'bg-green-700 text-white hover:bg-green-800',
       },
       size: {
         default: 'spartan-button-size-default',
